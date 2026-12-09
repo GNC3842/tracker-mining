@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+import ipaddress
 from functools import lru_cache
 from typing import Container
 from urllib.parse import urlsplit
@@ -26,9 +27,24 @@ def host_of(url):
 
 @lru_cache(maxsize=1_000_000)
 def _reg_host(host):
+  """Domaine enregistrable d'un hôte, ou "" s'il ne désigne pas un tiers sur Internet.
+
+  - IP publique : gardée telle quelle (certains traceurs sont servis par IP).
+  - IP de boucle locale, privée, lien-local, réservée : "" (machine de l'utilisateur
+    ou réseau local, jamais un tiers).
+  - Hôte sans suffixe public (localhost, intranet, imprimante.local) : "".
+  """
   if not host:
     return ""
+  try:
+    ip = ipaddress.ip_address(host)
+  except ValueError:
+    ip = None
+  if ip is not None:
+    return "" if not ip.is_global else host
   e = _EXTRACT(host)
+  if not e.suffix:
+    return ""
   return e.top_domain_under_public_suffix or host
 
 

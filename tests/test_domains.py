@@ -8,7 +8,7 @@ from tm.domains import host_of, is_http, lookup_suffix, reg
     ("http://news-bench.vn:8765/", "news-bench.vn"),
     ("https://stats.g.doubleclick.net/g/collect", "doubleclick.net"),
     ("https://user:pw@www.Example.COM/", "example.com"),
-    ("http://127.0.0.1:8080/x", "127.0.0.1"),
+    ("http://127.0.0.1:8080/x", ""),            # boucle locale : jamais un tiers
     ("https://shop.com.vn/", "shop.com.vn"),
     # section privée de la PSL : chaque client CloudFront / GitHub Pages est un site distinct
     ("https://d1rao4145q4o1h.cloudfront.net/t.js", "d1rao4145q4o1h.cloudfront.net"),
@@ -49,3 +49,26 @@ def test_lookup_suffix_longest_first_and_never_tld():
     assert lookup_suffix("a.b.example.com", table) == "b.example.com"
     assert lookup_suffix("x.example.com", table) == "example.com"
     assert lookup_suffix("other.com", table) is None      # ne descend pas jusqu'à "com"
+
+
+@pytest.mark.parametrize("url", [
+    "http://localhost:8073/api/user/v1/me",
+    "http://127.0.0.1/x",
+    "http://10.0.0.5/x",
+    "http://192.168.1.1/",
+    "http://169.254.1.1/",
+    "http://[::1]:8080/",
+    "http://[fe80::1]/",
+    "http://intranet/x",
+    "http://imprimante.local/",
+])
+def test_reg_local_hosts_are_not_third_parties(url):
+  assert reg(url) == ""
+
+
+@pytest.mark.parametrize("url, expected", [
+    ("http://8.8.8.8/x", "8.8.8.8"),
+    ("http://[2001:4860:4860::8888]/", "2001:4860:4860::8888"),
+])
+def test_reg_public_ip_kept(url, expected):
+  assert reg(url) == expected
