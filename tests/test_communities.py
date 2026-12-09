@@ -1,0 +1,71 @@
+r"""RQ3 sur un graphe synthétique : deux triangles reliés par une arête.
+
+    a.com --- b.com          d.net --- e.net
+       \     /                  \     /
+        c.com ------------------ f.net   (arête pont c.com - d.net)
+
+Les valeurs attendues sont calculées à la main dans chaque test.
+"""
+import numpy as np
+import pytest
+import scipy.sparse as sp
+
+from tm.eval.communities import ari_nmi, random_baseline
+from tm.graph.communities import louvain, modularity
+
+DOMS = ["a.com", "b.com", "c.com", "d.net", "e.net", "f.net"]
+EDGES = [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5), (2, 3)]
+OWNERS = ["A", "A", "A", "B", "B", "B"]          # les vrais propriétaires
+TRUE_COMM = dict(zip(DOMS, [0, 0, 0, 1, 1, 1]))
+
+
+def two_cliques():
+  """Matrice symétrique du graphe ci-dessus, poids 1 sur chaque arête."""
+  rows = [i for i, _ in EDGES] + [j for _, j in EDGES]
+  cols = [j for _, j in EDGES] + [i for i, _ in EDGES]
+  return sp.csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(6, 6))
+
+
+def groups(comm):
+  return {frozenset(d for d in DOMS if comm[d] == c) for c in set(comm.values())}
+
+
+def test_louvain_retrouve_les_deux_triangles():
+  comm, q = louvain(two_cliques(), DOMS, seed=42)
+  assert groups(comm) == {frozenset(DOMS[:3]), frozenset(DOMS[3:])}
+  # m = 7 arêtes. Par communauté : 3 arêtes internes, somme des degrés 2+2+3 = 7.
+  # Q = 2 * (3/7 - (7/14)^2) = 6/7 - 1/2 = 5/14
+  assert q == pytest.approx(5 / 14)
+
+
+def test_modularite_d_une_partition_donnee():
+  M = two_cliques()
+  assert modularity(M, DOMS, TRUE_COMM) == pytest.approx(5 / 14)
+  # Tout dans une seule communauté : Q = 7/7 - (14/14)^2 = 0
+  assert modularity(M, DOMS, dict.fromkeys(DOMS, 0)) == pytest.approx(0.0)
+
+
+def test_ari_et_nmi_valent_1_contre_les_vrais_proprietaires():
+  comm, _ = louvain(two_cliques(), DOMS, seed=42)
+  ari, nmi = ari_nmi([comm[d] for d in DOMS], OWNERS)
+  assert ari == pytest.approx(1.0)       # partitions identiques
+  assert nmi == pytest.approx(1.0)
+
+
+def test_ari_negatif_quand_les_communautes_coupent_les_proprietaires():
+  # Trois communautés de 2, chacune à cheval sur les deux propriétaires : les
+  # 6 cases de la table de contingence valent 1.
+  #   sum C(n_ij, 2) = 0 ; sum C(a_i, 2) = 3 * C(2,2) = 3 ; sum C(b_j, 2) = 2 * C(3,2) = 6
+  #   attendu = 3*6 / C(6,2) = 18/15 = 1.2
+  #   ARI = (0 - 1.2) / ((3+6)/2 - 1.2) = -1.2 / 3.3 = -4/11
+  ari, _ = ari_nmi([0, 1, 2, 0, 1, 2], OWNERS)
+  assert ari == pytest.approx(-4 / 11)   # pire que le hasard : l'ARI peut être négatif
+
+
+def test_baseline_aleatoire_loin_sous_le_score_observe():
+  base = random_baseline([TRUE_COMM[d] for d in DOMS], OWNERS, n_draws=100, seed=42)
+  # 20 arrangements possibles de trois 0 et trois 1, dont 2 donnent ARI = 1 :
+  # la moyenne reste donc très basse, loin du 1.0 observé.
+  assert base["n_draws"] == 100
+  assert base["ari"]["mean"] < 0.3
+  assert base["nmi"]["mean"] < 0.5

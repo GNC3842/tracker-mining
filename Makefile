@@ -6,7 +6,7 @@ K      ?= 4
 SHARD  ?= 0
 CONC   ?= 4
 
-.PHONY: help install test test-all pilot shards crawl retry tables labels graphs rank pipeline clean
+.PHONY: help install test test-all pilot shards crawl retry tables labels graphs rank rq3 pipeline clean
 
 help:
 	@echo "install | test | test-all | pilot | shards | crawl SHARD=i | retry | pipeline | clean"
@@ -50,6 +50,11 @@ graphs:
 	$(PY) -m tm.graph.build --config $(CFG)
 rank:
 	$(PY) -m tm.rank.run --config $(CFG)
+
+# RQ3 : communautés de G_co, puis comparaison aux propriétaires
+rq3:
+	$(PY) -m tm.graph.communities --config $(CFG)
+	$(PY) -m tm.eval.communities --config $(CFG)
 
 pipeline: tables labels graphs rank
 

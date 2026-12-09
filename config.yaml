@@ -36,6 +36,11 @@ graph:
   jaccard_min: 0.1
   co_min: 2
 
+communities:
+  # RQ3 : Louvain sur G_co, comparé aux propriétaires Tracker Radar.
+  resolution: 1.0                  # 1.0 = modularité classique ; > 1 donne des communautés plus petites
+  n_random_baseline: 100           # tirages de la partition aléatoire de mêmes tailles
+
 rank:
   damping: 0.85
   tol: 1.0e-10                     # arrêt quand ||R_k - R_{k-1}||_1 < tol
