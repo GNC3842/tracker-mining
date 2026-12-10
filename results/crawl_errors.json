@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "git_commit": "f69d3dd70c2dc8060e93409be81b12d8630de083",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "full": {
+    "n_records": 7781,
+    "n_errors": 2041,
+    "error_rate": 0.2623,
+    "by_family": {
+      "dns": {
+        "n": 1349,
+        "share_of_errors": 0.661
+      },
+      "connexion_coupee": {
+        "n": 440,
+        "share_of_errors": 0.2156
+      },
+      "reseau_inaccessible": {
+        "n": 190,
+        "share_of_errors": 0.0931
+      },
+      "delai_reseau": {
+        "n": 32,
+        "share_of_errors": 0.0157
+      },
+      "protocole": {
+        "n": 12,
+        "share_of_errors": 0.0059
+      },
+      "tls": {
+        "n": 5,
+        "share_of_errors": 0.0024
+      },
+      "worker_timeout": {
+        "n": 5,
+        "share_of_errors": 0.0024
+      },
+      "connexion_refusee": {
+        "n": 4,
+        "share_of_errors": 0.002
+      },
+      "autre:sans_code": {
+        "n": 3,
+        "share_of_errors": 0.0015
+      },
+      "autre:ERR_ABORTED": {
+        "n": 1,
+        "share_of_errors": 0.0005
+      }
+    },
+    "by_code": {
+      "ERR_NAME_NOT_RESOLVED": 1349,
+      "ERR_CONNECTION_CLOSED": 439,
+      "ERR_ADDRESS_UNREACHABLE": 190,
+      "ERR_TIMED_OUT": 32,
+      "ERR_HTTP2_PROTOCOL_ERROR": 12,
+      "trop long": 5,
+      "ERR_CONNECTION_REFUSED": 4,
+      "ERR_SSL_PROTOCOL_ERROR": 2,
+      "ERR_SSL_VERSION_OR_CIPHER_MISMATCH": 2,
+      "Page.goto: Download is starting": 2,
+      "ERR_BAD_SSL_CLIENT_AUTH_CERT": 1,
+      "ERR_ABORTED": 1,
+      "ERR_CONNECTION_RESET": 1,
+      "Page.goto: Page crashed": 1
+    }
+  },
+  "pilot": {
+    "n_records": 200,
+    "n_errors": 12,
+    "error_rate": 0.06,
+    "by_family": {
+      "dns": {
+        "n": 12,
+        "share_of_errors": 1.0
+      }
+    },
+    "by_code": {
+      "ERR_NAME_NOT_RESOLVED": 12
+    }
+  },
+  "share_delta_full_minus_pilot": {
+    "autre:ERR_ABORTED": 0.0005,
+    "autre:sans_code": 0.0015,
+    "connexion_coupee": 0.2156,
+    "connexion_refusee": 0.002,
+    "delai_reseau": 0.0157,
+    "dns": -0.339,
+    "protocole": 0.0059,
+    "reseau_inaccessible": 0.0931,
+    "tls": 0.0024,
+    "worker_timeout": 0.0024
+  },
+  "sample": {
+    "n": 100,
+    "seed": 42,
+    "path": "data/raw/error_sample_sites.txt",
+    "crawled": false
+  }
+}
