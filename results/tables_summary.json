@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "git_commit": "9fd800cc1f0b29d8336c80ba18b0c0315711c3a7",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "inputs": [
+    "/home/gliep/Document/Hust_cours/Web-mining/tracker-mining/data/raw/full"
+  ],
+  "n_sites": 7781,
+  "n_usable": 3985,
+  "success_rate": 0.5121,
+  "status": {
+    "error": 2041,
+    "ok": 4485,
+    "http_error": 876,
+    "timeout": 379
+  },
+  "challenges": 1003,
+  "n_requests": 449595,
+  "n_tp_requests": 226958,
+  "parent_method_tp": {
+    "stack": 128691,
+    "init_url": 74952,
+    "redirect": 13030,
+    "fallback": 10241,
+    "none": 44
+  },
+  "reliable_parent_rate": 0.9547,
+  "n_tp_domains": 3596,
+  "n_site_domain_pairs": 34569,
+  "n_edges_inc": 8088,
+  "n_edges_inc_tp_tp": 5450,
+  "n_cookies": 42016
+}

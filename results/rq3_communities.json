@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "git_commit": "9fd800cc1f0b29d8336c80ba18b0c0315711c3a7",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "n_domains": 3596,
+  "n_communities": 2600,
+  "modularity": 0.4954,
+  "n_singletons": 2455,
+  "evaluated": {
+    "n_domains": 1031,
+    "n_owners": 566,
+    "n_communities": 590,
+    "share_of_domains": 0.2867
+  },
+  "ari": 0.0202,
+  "nmi": 0.7975,
+  "baseline_random": {
+    "n_draws": 100,
+    "ari": {
+      "mean": -0.0003,
+      "std": 0.004,
+      "p95": 0.0068,
+      "max": 0.0132
+    },
+    "nmi": {
+      "mean": 0.7686,
+      "std": 0.0026,
+      "p95": 0.7738,
+      "max": 0.7752
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "git_commit": "9fd800cc1f0b29d8336c80ba18b0c0315711c3a7",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "n_sites": 3600,
+  "n_nodes": 3596,
+  "g_inc": {
+    "n_edges": 5450,
+    "nodes_with_tp_edge": 2014,
+    "max_in_degree": 160,
+    "max_out_degree": 254,
+    "n_collectors": 951
+  },
+  "g_co": {
+    "n_edges": 13359,
+    "mean_degree": 7.429922135706341,
+    "n_cc": 2585,
+    "largest_cc": 633
+  },
+  "dropped_edges": {
+    "parent_not_in_V": 0,
+    "child_not_in_V": 0
+  },
+  "single_site_domains": 2132,
+  "mean_implicit_share": 0.3327564336563338
+}

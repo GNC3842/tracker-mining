@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "git_commit": "9fd800cc1f0b29d8336c80ba18b0c0315711c3a7",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "n_domains": 3596,
+  "labels": {
+    "unknown": 1753,
+    "uncategorized": 1152,
+    "non_tracking": 189,
+    "tracking": 417,
+    "ambiguous": 85
+  },
+  "n_trainable": 606,
+  "positive_rate_trainable": 0.6881,
+  "n_owners": 566,
+  "owners_ge2_domains": 148,
+  "share_unknown": 0.4875,
+  "top_owners": [
+    [
+      "Amazon Technologies, Inc.",
+      75
+    ],
+    [
+      "Google LLC",
+      61
+    ],
+    [
+      "Microsoft Corporation",
+      31
+    ],
+    [
+      "Adobe Inc.",
+      15
+    ],
+    [
+      "DigitalOcean, LLC",
+      13
+    ],
+    [
+      "Akamai Technologies",
+      11
+    ],
+    [
+      "HubSpot, Inc.",
+      11
+    ],
+    [
+      "Alibaba Group",
+      10
+    ],
+    [
+      "Salesforce.com, Inc.",
+      9
+    ],
+    [
+      "VK Company Ltd.",
+      9
+    ],
+    [
+      "ByteDance Ltd.",
+      8
+    ],
+    [
+      "Tencent Holdings Ltd.",
+      8
+    ],
+    [
+      "ExoClick, S.L.",
+      6
+    ],
+    [
+      "Facebook, Inc.",
+      6
+    ],
+    [
+      "Yandex LLC",
+      6
+    ]
+  ]
+}

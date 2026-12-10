@@ -1,0 +1,476 @@
+{
+  "_meta": {
+    "git_commit": "9fd800cc1f0b29d8336c80ba18b0c0315711c3a7",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "n_nodes": 3596,
+  "n_nodes_with_tp_edge": 2014,
+  "pagerank_site": {
+    "iterations": 115,
+    "converged": true,
+    "teleport": "fp_loads"
+  },
+  "pagerank_uniform": {
+    "iterations": 109,
+    "converged": true
+  },
+  "hits": {
+    "iterations": 23,
+    "converged": true
+  },
+  "spearman": {
+    "pagerank_site_vs_prevalence": 0.7747,
+    "pagerank_uniform_vs_prevalence": 0.4715,
+    "authority_vs_in_weight": 0.7504,
+    "hub_vs_out_weight": 0.9516
+  },
+  "top_pagerank_site": [
+    {
+      "domain": "gstatic.com",
+      "pagerank_site": 0.08449987467902287,
+      "n_sites": 1619
+    },
+    {
+      "domain": "google.com",
+      "pagerank_site": 0.08031983276757745,
+      "n_sites": 1620
+    },
+    {
+      "domain": "googletagmanager.com",
+      "pagerank_site": 0.05302880728309266,
+      "n_sites": 2320
+    },
+    {
+      "domain": "doubleclick.net",
+      "pagerank_site": 0.05061789254836188,
+      "n_sites": 1462
+    },
+    {
+      "domain": "googlesyndication.com",
+      "pagerank_site": 0.046305538474800234,
+      "n_sites": 540
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "pagerank_site": 0.03350127781724521,
+      "n_sites": 1498
+    },
+    {
+      "domain": "google.com.vn",
+      "pagerank_site": 0.02817122860527732,
+      "n_sites": 1094
+    },
+    {
+      "domain": "cloudflareinsights.com",
+      "pagerank_site": 0.028050046803087113,
+      "n_sites": 1046
+    },
+    {
+      "domain": "facebook.com",
+      "pagerank_site": 0.026608395111971505,
+      "n_sites": 604
+    },
+    {
+      "domain": "criteo.com",
+      "pagerank_site": 0.024328915019012458,
+      "n_sites": 249
+    },
+    {
+      "domain": "fbcdn.net",
+      "pagerank_site": 0.02283756835194057,
+      "n_sites": 113
+    },
+    {
+      "domain": "google-analytics.com",
+      "pagerank_site": 0.01601352682797362,
+      "n_sites": 1515
+    },
+    {
+      "domain": "bing.com",
+      "pagerank_site": 0.01601174640962526,
+      "n_sites": 255
+    },
+    {
+      "domain": "clarity.ms",
+      "pagerank_site": 0.01568140728978646,
+      "n_sites": 250
+    },
+    {
+      "domain": "facebook.net",
+      "pagerank_site": 0.012115657794935212,
+      "n_sites": 805
+    },
+    {
+      "domain": "cloudflare.com",
+      "pagerank_site": 0.009770901246750723,
+      "n_sites": 575
+    },
+    {
+      "domain": "pubmatic.com",
+      "pagerank_site": 0.009766139419860178,
+      "n_sites": 106
+    },
+    {
+      "domain": "adtrafficquality.google",
+      "pagerank_site": 0.009627411029078055,
+      "n_sites": 417
+    },
+    {
+      "domain": "jsdelivr.net",
+      "pagerank_site": 0.007665353248647689,
+      "n_sites": 482
+    },
+    {
+      "domain": "adsrvr.org",
+      "pagerank_site": 0.006426229780300832,
+      "n_sites": 183
+    }
+  ],
+  "top_pagerank_uniform": [
+    {
+      "domain": "google.com",
+      "pagerank_uniform": 0.02397928283115042,
+      "n_sites": 1620
+    },
+    {
+      "domain": "gstatic.com",
+      "pagerank_uniform": 0.02393679782026356,
+      "n_sites": 1619
+    },
+    {
+      "domain": "doubleclick.net",
+      "pagerank_uniform": 0.02367900617893224,
+      "n_sites": 1462
+    },
+    {
+      "domain": "googlesyndication.com",
+      "pagerank_uniform": 0.013954451442778152,
+      "n_sites": 540
+    },
+    {
+      "domain": "criteo.com",
+      "pagerank_uniform": 0.00965787017223708,
+      "n_sites": 249
+    },
+    {
+      "domain": "pubmatic.com",
+      "pagerank_uniform": 0.008902406455199241,
+      "n_sites": 106
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "pagerank_uniform": 0.00863526122835886,
+      "n_sites": 1498
+    },
+    {
+      "domain": "google.com.vn",
+      "pagerank_uniform": 0.008497918209982936,
+      "n_sites": 1094
+    },
+    {
+      "domain": "googletagmanager.com",
+      "pagerank_uniform": 0.008116615713041227,
+      "n_sites": 2320
+    },
+    {
+      "domain": "adsrvr.org",
+      "pagerank_uniform": 0.006092586400226338,
+      "n_sites": 183
+    },
+    {
+      "domain": "openx.net",
+      "pagerank_uniform": 0.005934828281268025,
+      "n_sites": 72
+    },
+    {
+      "domain": "amazon-adsystem.com",
+      "pagerank_uniform": 0.005776671014797491,
+      "n_sites": 84
+    },
+    {
+      "domain": "smartadserver.com",
+      "pagerank_uniform": 0.0053317272402045495,
+      "n_sites": 77
+    },
+    {
+      "domain": "bing.com",
+      "pagerank_uniform": 0.005255587864035397,
+      "n_sites": 255
+    },
+    {
+      "domain": "rubiconproject.com",
+      "pagerank_uniform": 0.005235272088107893,
+      "n_sites": 106
+    },
+    {
+      "domain": "seedtag.com",
+      "pagerank_uniform": 0.005063890577601862,
+      "n_sites": 21
+    },
+    {
+      "domain": "clarity.ms",
+      "pagerank_uniform": 0.004739345081554644,
+      "n_sites": 250
+    },
+    {
+      "domain": "cloudflareinsights.com",
+      "pagerank_uniform": 0.004691519243440448,
+      "n_sites": 1046
+    },
+    {
+      "domain": "id5-sync.com",
+      "pagerank_uniform": 0.004666245680111196,
+      "n_sites": 98
+    },
+    {
+      "domain": "facebook.com",
+      "pagerank_uniform": 0.00466568487343803,
+      "n_sites": 604
+    }
+  ],
+  "top_authority": [
+    {
+      "domain": "google-analytics.com",
+      "authority": 0.18653792278911654,
+      "n_sites": 1515
+    },
+    {
+      "domain": "google.com",
+      "authority": 0.18219312803211266,
+      "n_sites": 1620
+    },
+    {
+      "domain": "doubleclick.net",
+      "authority": 0.16443420377677365,
+      "n_sites": 1462
+    },
+    {
+      "domain": "google.com.vn",
+      "authority": 0.15238137016747344,
+      "n_sites": 1094
+    },
+    {
+      "domain": "facebook.net",
+      "authority": 0.030484873749864177,
+      "n_sites": 805
+    },
+    {
+      "domain": "googlesyndication.com",
+      "authority": 0.024054763203259933,
+      "n_sites": 540
+    },
+    {
+      "domain": "tiktok.com",
+      "authority": 0.023151283614422532,
+      "n_sites": 270
+    },
+    {
+      "domain": "clarity.ms",
+      "authority": 0.020448393757120615,
+      "n_sites": 250
+    },
+    {
+      "domain": "googleadservices.com",
+      "authority": 0.016678896817390154,
+      "n_sites": 168
+    },
+    {
+      "domain": "gstatic.com",
+      "authority": 0.012494028181742532,
+      "n_sites": 1619
+    },
+    {
+      "domain": "adtrafficquality.google",
+      "authority": 0.011039443702406657,
+      "n_sites": 417
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "authority": 0.010327791551497875,
+      "n_sites": 1498
+    },
+    {
+      "domain": "criteo.com",
+      "authority": 0.006552271298805603,
+      "n_sites": 249
+    },
+    {
+      "domain": "openai.com",
+      "authority": 0.005032697083910546,
+      "n_sites": 73
+    },
+    {
+      "domain": "criteo.net",
+      "authority": 0.0047860511293214,
+      "n_sites": 167
+    },
+    {
+      "domain": "bing.com",
+      "authority": 0.004658275137892417,
+      "n_sites": 255
+    },
+    {
+      "domain": "licdn.com",
+      "authority": 0.004170225483297971,
+      "n_sites": 42
+    },
+    {
+      "domain": "hotjar.com",
+      "authority": 0.004169852980583965,
+      "n_sites": 68
+    },
+    {
+      "domain": "jsdelivr.net",
+      "authority": 0.003959368007640521,
+      "n_sites": 482
+    },
+    {
+      "domain": "casalemedia.com",
+      "authority": 0.0029426741851930577,
+      "n_sites": 118
+    }
+  ],
+  "top_hub": [
+    {
+      "domain": "googletagmanager.com",
+      "hub": 0.4774490341720537,
+      "n_sites": 2320
+    },
+    {
+      "domain": "doubleclick.net",
+      "hub": 0.15089849484299236,
+      "n_sites": 1462
+    },
+    {
+      "domain": "googlesyndication.com",
+      "hub": 0.07477576648080554,
+      "n_sites": 540
+    },
+    {
+      "domain": "adtrafficquality.google",
+      "hub": 0.04968191409509476,
+      "n_sites": 417
+    },
+    {
+      "domain": "google.com",
+      "hub": 0.025981203840922038,
+      "n_sites": 1620
+    },
+    {
+      "domain": "youtube.com",
+      "hub": 0.020841268891969637,
+      "n_sites": 152
+    },
+    {
+      "domain": "gstatic.com",
+      "hub": 0.01998369724513465,
+      "n_sites": 1619
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "hub": 0.010144054785824082,
+      "n_sites": 1498
+    },
+    {
+      "domain": "imasdk.googleapis.com",
+      "hub": 0.007459313288802171,
+      "n_sites": 81
+    },
+    {
+      "domain": "casalemedia.com",
+      "hub": 0.006568978442742161,
+      "n_sites": 118
+    },
+    {
+      "domain": "openx.net",
+      "hub": 0.005131696899386521,
+      "n_sites": 72
+    },
+    {
+      "domain": "pubmatic.com",
+      "hub": 0.005084795781717862,
+      "n_sites": 106
+    },
+    {
+      "domain": "rubiconproject.com",
+      "hub": 0.004128326635408216,
+      "n_sites": 106
+    },
+    {
+      "domain": "onetag-sys.com",
+      "hub": 0.0038337102560178546,
+      "n_sites": 59
+    },
+    {
+      "domain": "temu.com",
+      "hub": 0.0036135365604738658,
+      "n_sites": 74
+    },
+    {
+      "domain": "inmobi.com",
+      "hub": 0.0033325648950751604,
+      "n_sites": 64
+    },
+    {
+      "domain": "adsrvr.org",
+      "hub": 0.003054545851077408,
+      "n_sites": 183
+    },
+    {
+      "domain": "criteo.com",
+      "hub": 0.0029429571290275555,
+      "n_sites": 249
+    },
+    {
+      "domain": "onaudience.com",
+      "hub": 0.0028414642284308534,
+      "n_sites": 42
+    },
+    {
+      "domain": "bidswitch.net",
+      "hub": 0.0027443556607201487,
+      "n_sites": 78
+    }
+  ]
+}
