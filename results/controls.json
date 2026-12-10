@@ -1,0 +1,277 @@
+{
+  "_meta": {
+    "git_commit": "eee84d258bc788f8f31f1bbe41c997201cd10a27-dirty",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100,
+        "min_owner_domains": 2,
+        "exclude_owners": [
+          "Amazon Technologies, Inc.",
+          "DigitalOcean, LLC",
+          "Akamai Technologies",
+          "Cloudflare, Inc.",
+          "Fastly, Inc.",
+          "BunnyCDN",
+          "StackPath, LLC",
+          "CDNWIDGET.COM",
+          "GoDaddy Inc.",
+          "Namecheap, Inc.",
+          "Automattic, Inc."
+        ]
+      },
+      "controls": {
+        "site_thresholds": [
+          1,
+          2,
+          5
+        ],
+        "n_bootstrap": 2000,
+        "ci_level": 0.95,
+        "focus_domain": "criteo.com"
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "a_unknown_coverage": {
+    "n_sites_ge_1": {
+      "n_domains": 3596,
+      "n_unknown": 1753,
+      "share_unknown": 0.4875
+    },
+    "n_sites_ge_2": {
+      "n_domains": 1464,
+      "n_unknown": 452,
+      "share_unknown": 0.3087
+    },
+    "n_sites_ge_5": {
+      "n_domains": 634,
+      "n_unknown": 125,
+      "share_unknown": 0.1972
+    },
+    "weighted_by_site_domain_pairs": {
+      "n_pairs": 34569,
+      "n_pairs_unknown": 4636,
+      "share_unknown": 0.1341
+    }
+  },
+  "b_rq1_robustness": {
+    "min_sites_1": {
+      "min_sites": 1,
+      "n_domains": 2014,
+      "pagerank_site_vs_prevalence": {
+        "rho": 0.7747,
+        "ci_low": 0.7521,
+        "ci_high": 0.7975,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_uniform_vs_prevalence": {
+        "rho": 0.4715,
+        "ci_low": 0.4337,
+        "ci_high": 0.5068,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_site_vs_teleport_fp_loads": {
+        "rho": 0.5948,
+        "ci_low": 0.5602,
+        "ci_high": 0.6285,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "authority_vs_in_weight": {
+        "rho": 0.7504,
+        "ci_low": 0.7245,
+        "ci_high": 0.7747,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "hub_vs_out_weight": {
+        "rho": 0.9516,
+        "ci_low": 0.9434,
+        "ci_high": 0.9587,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      }
+    },
+    "min_sites_2": {
+      "min_sites": 2,
+      "n_domains": 1123,
+      "pagerank_site_vs_prevalence": {
+        "rho": 0.7895,
+        "ci_low": 0.7557,
+        "ci_high": 0.8195,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_uniform_vs_prevalence": {
+        "rho": 0.5284,
+        "ci_low": 0.4748,
+        "ci_high": 0.5741,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_site_vs_teleport_fp_loads": {
+        "rho": 0.5145,
+        "ci_low": 0.4659,
+        "ci_high": 0.5637,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "authority_vs_in_weight": {
+        "rho": 0.7122,
+        "ci_low": 0.674,
+        "ci_high": 0.7467,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "hub_vs_out_weight": {
+        "rho": 0.9396,
+        "ci_low": 0.9273,
+        "ci_high": 0.9509,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      }
+    }
+  },
+  "c_implicit_share": {
+    "n_sites_ge_1": {
+      "n_domains": 3596,
+      "mean_implicit_share": 0.3328,
+      "median_implicit_share": 0.0
+    },
+    "n_sites_ge_2": {
+      "n_domains": 1464,
+      "mean_implicit_share": 0.456,
+      "median_implicit_share": 0.4163
+    },
+    "n_sites_ge_5": {
+      "n_domains": 634,
+      "mean_implicit_share": 0.5655,
+      "median_implicit_share": 0.6775
+    }
+  },
+  "d_collectors_by_label": {
+    "n_collectors": 951,
+    "by_label": {
+      "uncategorized": {
+        "n": 388,
+        "share": 0.408
+      },
+      "unknown": {
+        "n": 335,
+        "share": 0.3523
+      },
+      "tracking": {
+        "n": 141,
+        "share": 0.1483
+      },
+      "non_tracking": {
+        "n": 58,
+        "share": 0.061
+      },
+      "ambiguous": {
+        "n": 29,
+        "share": 0.0305
+      }
+    },
+    "share_of_all_nodes": 0.2645
+  },
+  "e_focus_domain": {
+    "domain": "criteo.com",
+    "present": true,
+    "n_sites": 249,
+    "fp_loads": 22,
+    "implicit_share": 0.8554,
+    "n_sites_with_incoming_tp_edge": 249,
+    "n_distinct_parents": 88,
+    "top_parents_by_distinct_sites": [
+      {
+        "parent": "gstatic.com",
+        "n_sites": 70
+      },
+      {
+        "parent": "criteo.net",
+        "n_sites": 64
+      },
+      {
+        "parent": "doubleclick.net",
+        "n_sites": 52
+      },
+      {
+        "parent": "pubmatic.com",
+        "n_sites": 28
+      },
+      {
+        "parent": "imasdk.googleapis.com",
+        "n_sites": 27
+      },
+      {
+        "parent": "googletagmanager.com",
+        "n_sites": 22
+      },
+      {
+        "parent": "bidswitch.net",
+        "n_sites": 22
+      },
+      {
+        "parent": "googlesyndication.com",
+        "n_sites": 20
+      },
+      {
+        "parent": "turn.com",
+        "n_sites": 15
+      },
+      {
+        "parent": "uncn.jp",
+        "n_sites": 15
+      }
+    ]
+  }
+}

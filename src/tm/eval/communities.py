@@ -54,6 +54,42 @@ def _dist(values):
           "max": round(float(np.max(values)), 4)}
 
 
+def restrict(comm, owner_by_domain, connected, exclude_owners, min_owner_domains):
+  """Sous-ensemble de domaines sur lequel la question de RQ3 a un sens.
+
+  Trois filtres, dans cet ordre :
+  1. le domaine a au moins une arête dans G_co. Un nœud isolé est un singleton
+     forcé : il ne teste rien, et il y en a 2 455 sur 3 596.
+  2. son propriétaire n'est ni un hébergeur ni un CDN (liste de config.yaml) :
+     leurs domaines sont des clients distincts, pas une entreprise commune.
+  3. son propriétaire possède au moins min_owner_domains domaines PARMI CEUX QUI
+     RESTENT après les deux premiers filtres. Un propriétaire d'un seul domaine
+     ne peut pas être retrouvé par une communauté, et sa présence écrase l'ARI.
+  """
+  keep = {d: o for d, o in owner_by_domain.items()
+          if d in comm and d in connected and o and o not in set(exclude_owners)}
+  counts = Counter(keep.values())
+  keep = {d: o for d, o in keep.items() if counts[o] >= min_owner_domains}
+  doms = sorted(keep)
+  return doms, [comm[d] for d in doms], [keep[d] for d in doms]
+
+
+def nmi_reference_points(owner_labels):
+  """NMI de trois partitions de référence, pour situer la valeur observée.
+
+  Le NMI n'est pas corrigé du hasard. Si "tous singletons" donne déjà 0,8, alors
+  un NMI observé de 0,8 ne dit rien de l'alignement sur les propriétaires : il
+  dit seulement que la partition compte beaucoup de petits groupes. C'est le
+  contrôle qui empêche de lire ce 0,8 comme un score de qualité.
+  """
+  n = len(owner_labels)
+  return {
+    "identique_aux_proprietaires": round(ari_nmi(owner_labels, owner_labels)[1], 4),
+    "une_seule_communaute": round(ari_nmi([0] * n, owner_labels)[1], 4),
+    "tous_singletons": round(ari_nmi(list(range(n)), owner_labels)[1], 4),
+  }
+
+
 def main(argv=None):
   ap = argparse.ArgumentParser()
   ap.add_argument("--config", default=None)
@@ -76,6 +112,26 @@ def main(argv=None):
   M, doms = load_graph(interim, "g_co")
   q = modularity(M, doms, comm, resolution=ccfg["resolution"])
 
+  # Variante restreinte : la question de RQ3 n'a de sens que là où une communauté
+  # pourrait effectivement retrouver un propriétaire.
+  connected = {d for d, deg in zip(doms, np.diff(M.tocsr().indptr)) if deg > 0}
+  rdoms, rcomm, rowners = restrict({d: comm[d] for d in comm},
+                                   {r["domain"]: r["owner"] for r in owners},
+                                   connected, ccfg["exclude_owners"],
+                                   ccfg["min_owner_domains"])
+  restricted = {"n_domains": len(rdoms), "n_owners": len(set(rowners)),
+                "n_communities": len(set(rcomm)),
+                "filters": {"connected_in_g_co": True,
+                            "min_owner_domains": ccfg["min_owner_domains"],
+                            "n_excluded_owners": len(ccfg["exclude_owners"])}}
+  if len(rdoms) >= 3:
+    rari, rnmi = ari_nmi(rcomm, rowners)
+    restricted |= {
+      "ari": round(rari, 4), "nmi": round(rnmi, 4),
+      "baseline_random": random_baseline(rcomm, rowners, ccfg["n_random_baseline"], cfg["seed"]),
+      "nmi_reference_points": nmi_reference_points(rowners),
+    }
+
   sizes = Counter(comm.values())
   summary = {
     "n_domains": len(comm), "n_communities": len(sizes), "modularity": round(q, 4),
@@ -85,6 +141,8 @@ def main(argv=None):
                   "share_of_domains": round(len(known) / max(1, len(comm)), 4)},
     "ari": round(ari, 4), "nmi": round(nmi, 4),
     "baseline_random": baseline,
+    "nmi_reference_points": nmi_reference_points(owner_labels),
+    "restricted": restricted,
   }
   write_result(repo_path(a.results or cfg["paths"]["results"]) / "rq3_communities.json",
                summary, cfg)

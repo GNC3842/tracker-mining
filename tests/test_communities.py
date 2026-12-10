@@ -6,11 +6,13 @@ r"""RQ3 sur un graphe synthétique : deux triangles reliés par une arête.
 
 Les valeurs attendues sont calculées à la main dans chaque test.
 """
+import math
+
 import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from tm.eval.communities import ari_nmi, random_baseline
+from tm.eval.communities import ari_nmi, nmi_reference_points, random_baseline, restrict
 from tm.graph.communities import louvain, modularity
 
 DOMS = ["a.com", "b.com", "c.com", "d.net", "e.net", "f.net"]
@@ -69,3 +71,47 @@ def test_baseline_aleatoire_loin_sous_le_score_observe():
   assert base["n_draws"] == 100
   assert base["ari"]["mean"] < 0.3
   assert base["nmi"]["mean"] < 0.5
+
+
+# --- RQ3 restreint (4f) ---------------------------------------------------
+# 6 domaines dans G_co, dont g.net isolé. Propriétaires :
+#   A possède a, b, c | B possède d, e | CDN possède f | A possède g (isolé)
+COMM_R = {"a": 0, "b": 0, "c": 0, "d": 1, "e": 1, "f": 2, "g": 3}
+OWNER_R = {"a": "A", "b": "A", "c": "A", "d": "B", "e": "B", "f": "CDN", "g": "A", "h": ""}
+CONNECTED_R = {"a", "b", "c", "d", "e", "f"}        # g est isolé
+
+
+def test_restrict_applique_les_trois_filtres():
+  doms, comms, owners = restrict(COMM_R, OWNER_R, CONNECTED_R,
+                                 exclude_owners=["CDN"], min_owner_domains=2)
+  # g écarté (isolé), f écarté (propriétaire exclu), h écarté (propriétaire vide).
+  assert doms == ["a", "b", "c", "d", "e"]
+  assert owners == ["A", "A", "A", "B", "B"]
+  assert comms == [0, 0, 0, 1, 1]
+  # Les communautés retrouvent exactement les propriétaires sur ce sous-ensemble.
+  ari, nmi = ari_nmi(comms, owners)
+  assert ari == pytest.approx(1.0)
+  assert nmi == pytest.approx(1.0)
+
+
+def test_restrict_ecarte_un_proprietaire_tombe_a_un_seul_domaine():
+  # B ne garde que d une fois e retiré de G_co : il ne teste plus rien.
+  doms, _, owners = restrict(COMM_R, OWNER_R, CONNECTED_R - {"e"},
+                             exclude_owners=["CDN"], min_owner_domains=2)
+  assert doms == ["a", "b", "c"]
+  assert set(owners) == {"A"}
+
+
+def test_nmi_reference_points_montre_que_le_nmi_n_est_pas_fige():
+  owners = ["A", "A", "A", "B", "B", "B"]
+  ref = nmi_reference_points(owners)
+  # Partition identique : NMI = 1. Une seule communauté : aucune information
+  # partagée, NMI = 0.
+  assert ref["identique_aux_proprietaires"] == pytest.approx(1.0)
+  assert ref["une_seule_communaute"] == pytest.approx(0.0)
+  # Tous singletons, calculé à la main (NMI à moyenne arithmétique, n = 6) :
+  #   H(Y) = log 2, H(X) = log 6, I(X;Y) = log 2
+  #   NMI = log2 / ((log6 + log2) / 2) = 2 log 2 / log 12 = 0,5579
+  # La partition ne retrouve AUCUN propriétaire et obtient quand même 0,56 :
+  # c'est pourquoi un NMI ne se lit jamais sans ses points de référence.
+  assert ref["tous_singletons"] == pytest.approx(2 * math.log(2) / math.log(12), abs=5e-5)
