@@ -7,7 +7,7 @@ donnerait le même résultat (--include-challenges pour quand même les reprendr
 Usage :
   python -m tm.crawl.failed data/raw/full --out data/raw/retry_sites.txt
   python -m tm.crawl.crawl --sites data/raw/retry_sites.txt \
-      --out data/raw/full/crawl_retry.jsonl --timeout 45 --concurrency 2
+      --out data/raw/full/crawl_retry.jsonl --timeout 45 --concurrency 10
 """
 import argparse
 from collections import Counter

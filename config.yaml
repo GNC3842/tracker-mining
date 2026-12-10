@@ -17,10 +17,20 @@ ref:
   easyprivacy: data/ref/easyprivacy.txt
 
 crawl:
+  # Valeurs réellement utilisées pour le crawl complet du 9-10 décembre 2026.
+  # Le crawler prend ces valeurs en arguments de ligne de commande (voir Makefile),
+  # il ne lit pas ce fichier : cette section documente ce qui a tourné.
   shards: 4                        # nb de lots pour le crawl complet
-  concurrency: 4
+  concurrency: 3                   # onglets PAR lot ; 4 lots en parallèle = 12 onglets simultanés
   timeout_s: 30
   wait_after_load_s: 6
+  retry:
+    # 2e passe : 2 838 sites en échec, dont beaucoup d'erreurs DNS qui tombent
+    # immédiatement. À la concurrence 2 d'origine la passe durait plus de 10 h,
+    # d'où 10 onglets. La concurrence ne change aucun résultat (un contexte
+    # navigateur neuf par site) ; le timeout, lui, en change, et reste à 45 s.
+    concurrency: 10
+    timeout_s: 45
 
 tables:
   min_requests_usable: 2           # document principal + au moins 1 sous-ressource

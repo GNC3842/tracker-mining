@@ -4,7 +4,10 @@ PY     ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python)
 CFG    ?= config.yaml
 K      ?= 4
 SHARD  ?= 0
-CONC   ?= 4
+# CONC  : onglets par lot ; les 4 lots tournent en parallèle, soit 12 onglets.
+# RCONC : 2e passe, surtout des erreurs DNS immédiates ; à 2 elle durait plus de 10 h.
+CONC   ?= 3
+RCONC  ?= 10
 
 .PHONY: help install test test-all pilot shards crawl retry tables labels graphs rank rq3 pipeline clean
 
@@ -39,7 +42,7 @@ crawl:                   # make crawl SHARD=0
 retry:                   # 2e passe sur les échecs
 	$(PY) -m tm.crawl.failed data/raw/full --out data/raw/retry_sites.txt
 	$(PY) -m tm.crawl.crawl --sites data/raw/retry_sites.txt --out data/raw/full/crawl_retry.jsonl \
-	  --timeout 45 --concurrency 2
+	  --timeout 45 --concurrency $(RCONC)
 
 # E3 -> E6
 tables:
