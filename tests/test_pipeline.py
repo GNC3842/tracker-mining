@@ -39,7 +39,8 @@ def test_end_to_end(tmp_path, synth_records, bench_records):
         assert (interim / f"{f}.parquet").exists(), f
     for f in ["tables_summary", "labels_summary", "graph_summary", "rank_summary"]:
         doc = json.load(open(results / f"{f}.json"))
-        assert doc["config"]["seed"] == cfg["seed"]
+        assert doc["_meta"]["config"]["seed"] == cfg["seed"]
+        assert doc["_meta"]["git_commit"]        # traçabilité : jamais vide
 
     tables = json.load(open(results / "tables_summary.json"))
     assert tables["n_sites"] == 6 and tables["n_usable"] == 4

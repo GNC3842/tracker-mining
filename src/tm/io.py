@@ -1,7 +1,10 @@
 """Lecture des fichiers JSONL du crawler et écriture des résultats JSON."""
 import gzip
 import json
+import subprocess
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def iter_jsonl(path):
@@ -42,11 +45,38 @@ def iter_crawl_dir(paths):
   return best.values()
 
 
+def _git(*args):
+  """Sortie d'une commande git dans le dépôt, ou None si git échoue."""
+  try:
+    r = subprocess.run(["git", "-C", str(REPO_ROOT), *args],
+                       capture_output=True, text=True, timeout=5)
+  except (OSError, subprocess.SubprocessError):
+    return None
+  return r.stdout if r.returncode == 0 else None
+
+
+def git_commit():
+  """Commit qui a produit un résultat, suffixé "-dirty" si du code suivi par git
+  a été modifié depuis.
+
+  Les fichiers NON suivis ne comptent pas : écrire un résultat crée justement un
+  fichier non suivi, et un résultat ne doit pas se déclarer "dirty" à cause de
+  lui-même. Seule une modification de code déjà commité rend le chiffre
+  irreproductible, et c'est elle que ce suffixe signale.
+  "unknown" hors dépôt git (archive téléchargée, git absent).
+  """
+  head = _git("rev-parse", "HEAD")
+  if head is None:
+    return "unknown"
+  clean = _git("diff-index", "--quiet", "HEAD", "--") is not None
+  return head.strip() + ("" if clean else "-dirty")
+
+
 def write_result(path, payload, cfg=None):
-  """Écrit un JSON de résultat, avec la config utilisée pour le produire."""
+  """Écrit un JSON de résultat, avec le commit et la config qui l'ont produit."""
   path = Path(path)
   path.parent.mkdir(parents=True, exist_ok=True)
-  doc = {"config": cfg or {}, **payload}
+  doc = {"_meta": {"git_commit": git_commit(), "config": cfg or {}}, **payload}
   with open(path, "w", encoding="utf-8") as fh:
     json.dump(doc, fh, indent=2, ensure_ascii=False, default=str)
   return path
