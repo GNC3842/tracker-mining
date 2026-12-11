@@ -54,6 +54,7 @@ communities:
   # RQ3 : Louvain sur G_co, comparé aux propriétaires Tracker Radar.
   resolution: 1.0                  # 1.0 = modularité classique ; > 1 donne des communautés plus petites
   n_random_baseline: 100           # tirages de la partition aléatoire de mêmes tailles
+  n_random_baseline_final: 1000    # RQ3 final : 1 000 tirages, pour une valeur p au millième
   min_owner_domains: 2             # un propriétaire d'un seul domaine ne teste rien : sa "communauté" est un singleton
   # Hébergeurs et CDN exclus de la variante restreinte de RQ3. Critère : leurs
   # domaines sont des CLIENTS distincts (section privée de la PSL), donc un
@@ -83,6 +84,23 @@ controls:
   # par des domaines vus sur UN site, dont le rang de prévalence est le dernier
   # ex aequo (1124e) et qui gagnent donc 900 places sans rien signifier.
   rank_gap_min_sites: 5
+
+rq2:
+  # Classification traceur / non-traceur. 606 exemples seulement : on fixe les
+  # hyperparamètres a priori, sans grille, pour ne pas surajuster le test.
+  n_splits: 5                      # plis GROUPÉS par propriétaire (GroupKFold)
+  node2vec:
+    dim: 64
+    n_walks: 10
+    walk_length: 40
+    window: 5
+    p: 1.0                         # pas de biais de retour
+    q: 0.5                         # q < 1 : la marche s'éloigne, capte les communautés
+  gcn:
+    hidden: 32
+    epochs: 200
+    lr: 0.01
+    force_linear_fallback: false   # true = version linéaire Â²X, sans PyTorch
 
 rank:
   damping: 0.85

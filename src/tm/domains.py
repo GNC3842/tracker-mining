@@ -70,3 +70,24 @@ def lookup_suffix(host_or_dom, table):
     if key in table:
       return key
   return None
+
+_EXTRACT_ICANN = tldextract.TLDExtract(suffix_list_urls=(), include_psl_private_domains=False)
+
+
+@lru_cache(maxsize=1_000_000)
+def under_private_suffix(domain):
+  """True si le domaine est enregistré sous un suffixe de la section PRIVÉE de la PSL.
+
+  La section privée liste les services où chaque client reçoit son propre
+  sous-domaine : cloudfront.net, s3.amazonaws.com, github.io, blogspot.com…
+  Un domaine qui en dépend n'appartient pas à l'entreprise qui tient le service,
+  c'est un client. Les regrouper par "propriétaire" n'a donc pas de sens.
+
+  Critère : le domaine enregistrable change selon qu'on inclut ou non la section
+  privée. d1rao.cloudfront.net -> cloudfront.net sans elle, lui-même avec elle.
+  """
+  if not domain:
+    return False
+  with_private = _EXTRACT(domain).top_domain_under_public_suffix or domain
+  icann_only = _EXTRACT_ICANN(domain).top_domain_under_public_suffix or domain
+  return with_private != icann_only

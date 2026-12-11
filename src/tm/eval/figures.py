@@ -12,6 +12,7 @@ Usage :
 """
 import argparse
 import json
+from collections import Counter
 
 import matplotlib
 import numpy as np
@@ -297,9 +298,162 @@ def fig_inclusion_subgraph(ctx):
   return save(fig, "fig_inclusion_subgraph", ctx["outdir"])
 
 
+# --- RQ3 -----------------------------------------------------------------
+def fig_gn_modularity(ctx):
+  """Modularité au fil des retraits d'arêtes de Girvan-Newman."""
+  v = ctx["rq3"]["variants"]["psl_private_suffix"]
+  h = v["gn_modularity_history"]
+  x = [e["removed"] for e in h]
+  q = [e["modularity"] for e in h]
+  cut = v["girvan_newman"]["edges_removed_at_cut"]
+  qmax = v["girvan_newman"]["modularity"]
+  fig, ax = plt.subplots(figsize=(7, 4.2))
+  ax.plot(x, q, color=C_MAIN, lw=1.3)
+  ax.axvline(cut, color=C_FAIL, ls="--", lw=1.1)
+  ax.plot([cut], [qmax], "o", color=C_FAIL, ms=6)
+  ax.annotate(f"cut: {cut} edges removed\nQ = {qmax:.3f}, "
+              f"{v['girvan_newman']['n_communities']} communities",
+              xy=(cut, qmax), xytext=(cut + len(x) * 0.08, qmax * 0.72), fontsize=8.5,
+              arrowprops=dict(arrowstyle="->", color=C_FAIL, lw=0.9))
+  ax.axhline(ctx["rq3"]["variants"]["psl_private_suffix"]["louvain"]["modularity"],
+             color=C_OK, ls=":", lw=1.1)
+  ax.text(len(x) * 0.55, v["louvain"]["modularity"] - 0.035,
+          f"Louvain Q = {v['louvain']['modularity']:.3f}", color=C_OK, fontsize=8)
+  ax.set_xlabel("Edges removed (highest edge betweenness first)")
+  ax.set_ylabel("Modularity of the connected components")
+  p = v["perimeter"]
+  ax.set_title(f"Girvan–Newman on the restricted perimeter "
+               f"({p['n_domains']} domains, {p['n_edges']} edges)")
+  ax.spines[["top", "right"]].set_visible(False)
+  ax.grid(alpha=0.2, lw=0.4)
+  return save(fig, "fig_gn_modularity", ctx["outdir"])
+
+
+def fig_community_sizes(ctx):
+  """Tailles des communautés, Girvan-Newman contre Louvain."""
+  v = ctx["rq3"]["variants"]["psl_private_suffix"]
+  gn = v["girvan_newman"]["community_sizes"]
+  lv = v["louvain"]["community_sizes"]
+  n = max(len(gn), len(lv))
+  gn = gn + [0] * (n - len(gn))
+  lv = lv + [0] * (n - len(lv))
+  x = np.arange(n)
+  fig, ax = plt.subplots(figsize=(7, 4))
+  ax.bar(x - 0.2, gn, width=0.4, color=C_MAIN,
+         label=f"Girvan–Newman (ARI {v['girvan_newman']['ari']:.3f})")
+  ax.bar(x + 0.2, lv, width=0.4, color=C_WARN,
+         label=f"Louvain (ARI {v['louvain']['ari']:.3f})")
+  ax.set_xticks(x, [str(i) for i in x], fontsize=8)
+  ax.set_xlabel("Community rank (largest first)")
+  ax.set_ylabel("Domains in the community")
+  ax.set_title("Community sizes on the restricted perimeter (15 largest)")
+  ax.legend(fontsize=8.5, frameon=False)
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_community_sizes", ctx["outdir"])
+
+
+def fig_communities_graph(ctx):
+  """Périmètre restreint dessiné, couleur = communauté Girvan-Newman."""
+  import networkx as nx
+
+  from tm.graph.io import load_graph
+  part = pq.read_table(ctx["interim"] / "rq3_partitions.parquet").to_pandas()
+  M, doms = load_graph(ctx["interim"], "g_co")
+  idx = {d: i for i, d in enumerate(doms)}
+  nodes = list(part.domain)
+  sub = M[[idx[d] for d in nodes]][:, [idx[d] for d in nodes]]
+  G = nx.relabel_nodes(nx.from_scipy_sparse_array(sub), dict(enumerate(nodes)))
+  comm = dict(zip(part.domain, part.gn_community))
+  owner = dict(zip(part.domain, part.owner))
+  n_sites = dict(zip(ctx["labels"].domain, ctx["labels"].n_sites))
+
+  big = [c for c, _ in Counter(comm.values()).most_common(8)]
+  cmap = plt.get_cmap("tab10")
+  color = {c: cmap(i % 10) for i, c in enumerate(big)}
+  pos = nx.spring_layout(G, seed=ctx["cfg"]["seed"], k=0.35, iterations=250)
+
+  fig, ax = plt.subplots(figsize=(9, 8))
+  nx.draw_networkx_edges(G, pos, ax=ax, alpha=0.12, width=0.5, edge_color=C_GREY)
+  nx.draw_networkx_nodes(G, pos, ax=ax, nodelist=nodes,
+                         node_size=[30 + 3.5 * np.sqrt(n_sites.get(d, 1)) * 4 for d in nodes],
+                         node_color=[color.get(comm[d], "#cccccc") for d in nodes],
+                         alpha=0.9, linewidths=0)
+  # Un nom par grande communauté : le domaine le plus présent, et son propriétaire.
+  for c in big:
+    members = [d for d in nodes if comm[d] == c]
+    lead = max(members, key=lambda d: n_sites.get(d, 0))
+    own = Counter(owner[d] for d in members).most_common(1)[0][0]
+    ax.annotate(f"{lead}\n({own}, n={len(members)})", xy=pos[lead], fontsize=7.5,
+                xytext=(6, 6), textcoords="offset points",
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.75))
+  v = ctx["rq3"]["variants"]["psl_private_suffix"]
+  ax.set_title("Co-occurrence graph, restricted perimeter\n"
+               f"colour = Girvan–Newman community, ARI vs owners = "
+               f"{v['girvan_newman']['ari']:.3f}", fontsize=11)
+  ax.axis("off")
+  return save(fig, "fig_communities_graph", ctx["outdir"])
+
+
+# --- RQ2 -----------------------------------------------------------------
+MODEL_COLORS = {"logistic_regression": C_MAIN, "node2vec": C_ALT, "gcn": C_OK,
+                "gcn_linear_fallback": C_OK, "baseline_all_positive": C_WARN,
+                "baseline_random": C_GREY}
+
+
+def fig_rq2_pr_curves(ctx):
+  """Courbes précision-rappel interpolées à 11 points."""
+  models = ctx["rq2"]["models"]
+  fig, ax = plt.subplots(figsize=(6.2, 4.8))
+  for name, m in models.items():
+    c = m.get("pr_curve_11pt")
+    if not c:
+      continue
+    base = name.startswith("baseline")
+    ax.plot(c["recall"], c["precision"], marker="" if base else "o", ms=4,
+            ls="--" if base else "-", lw=1.6 if not base else 1.1,
+            color=MODEL_COLORS.get(name, C_GREY),
+            label=f"{name} (AP {m['metrics']['average_precision']['mean']:.3f})")
+  ax.set_xlabel("Recall")
+  ax.set_ylabel("Interpolated precision")
+  ax.set_ylim(0, 1.02)
+  ax.set_xlim(-0.02, 1.02)
+  ax.set_title(f"RQ2 precision–recall, 11-point interpolation\n"
+               f"5-fold CV grouped by owner, n = {ctx['rq2']['n_examples']}")
+  ax.legend(fontsize=7.5, frameon=False, loc="lower left")
+  ax.grid(alpha=0.2, lw=0.4)
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_rq2_pr_curves", ctx["outdir"])
+
+
+def fig_rq2_metrics(ctx):
+  """F1, précision moyenne et MCC par modèle, avec les baselines."""
+  models = ctx["rq2"]["models"]
+  metrics = [("f1", "F1"), ("average_precision", "Average precision"), ("mcc", "MCC")]
+  names = list(models)
+  x = np.arange(len(names))
+  fig, ax = plt.subplots(figsize=(8, 4.4))
+  w = 0.26
+  for i, (key, lbl) in enumerate(metrics):
+    vals = [models[n]["metrics"][key]["mean"] for n in names]
+    errs = [models[n]["metrics"][key]["std"] for n in names]
+    ax.bar(x + (i - 1) * w, vals, width=w, yerr=errs, label=lbl,
+           color=[C_MAIN, C_ALT, C_OK][i], alpha=0.9,
+           error_kw=dict(ecolor="#444", lw=0.9, capsize=2))
+  ax.set_xticks(x, [n.replace("_", "\n") for n in names], fontsize=8)
+  ax.axhline(0, color="#999", lw=0.8)
+  ax.set_ylabel("Score (mean ± sd over folds)")
+  ax.set_title("RQ2: model comparison against the two mandatory baselines")
+  ax.legend(fontsize=8.5, frameon=False)
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_rq2_metrics", ctx["outdir"])
+
+
 FIGURES = {f.__name__: f for f in [fig_crawl_status, fig_depth_hist, fig_label_coverage,
                                    fig_longtail, fig_pagerank_vs_prevalence, fig_rq1_spearman,
-                                   fig_hits_hub_authority, fig_inclusion_subgraph]}
+                                   fig_hits_hub_authority, fig_inclusion_subgraph,
+                                   fig_gn_modularity, fig_community_sizes,
+                                   fig_communities_graph, fig_rq2_pr_curves,
+                                   fig_rq2_metrics]}
 
 
 def load_context(cfg, interim, results, outdir):

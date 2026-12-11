@@ -1,0 +1,5028 @@
+{
+  "_meta": {
+    "git_commit": "b97a32f4dbe1e0c2add956b28ace13fa80099046-dirty",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100,
+        "n_random_baseline_final": 1000,
+        "min_owner_domains": 2,
+        "exclude_owners": [
+          "Amazon Technologies, Inc.",
+          "DigitalOcean, LLC",
+          "Akamai Technologies",
+          "Cloudflare, Inc.",
+          "Fastly, Inc.",
+          "BunnyCDN",
+          "StackPath, LLC",
+          "CDNWIDGET.COM",
+          "GoDaddy Inc.",
+          "Namecheap, Inc.",
+          "Automattic, Inc."
+        ]
+      },
+      "controls": {
+        "site_thresholds": [
+          1,
+          2,
+          5
+        ],
+        "n_bootstrap": 2000,
+        "ci_level": 0.95,
+        "focus_domain": "criteo.com",
+        "rank_gap_min_sites": 5
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "variants": {
+    "psl_private_suffix": {
+      "perimeter": {
+        "n_domains": 244,
+        "n_owners": 80,
+        "n_edges": 943,
+        "criterion": "PSL private suffix"
+      },
+      "girvan_newman": {
+        "method": "girvan_newman",
+        "n_communities": 53,
+        "community_sizes": [
+          38,
+          18,
+          17,
+          14,
+          11,
+          8,
+          8,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4
+        ],
+        "modularity": 0.582,
+        "ari": 0.2569,
+        "nmi": 0.8024,
+        "baseline_random": {
+          "n_draws": 1000,
+          "ari_mean": -0.0002,
+          "ari_std": 0.0065,
+          "ari_p95": 0.0114,
+          "ari_max": 0.0337,
+          "nmi_mean": 0.5918,
+          "nmi_std": 0.006,
+          "n_draws_ge_observed": 0,
+          "p_value_empirical": 0.001
+        },
+        "nmi_reference_points": {
+          "identique_aux_proprietaires": 1.0,
+          "une_seule_communaute": 0.0,
+          "tous_singletons": 0.857
+        },
+        "edges_removed_at_cut": 88,
+        "runtime_s": 28.9
+      },
+      "louvain": {
+        "method": "louvain",
+        "n_communities": 47,
+        "community_sizes": [
+          40,
+          19,
+          17,
+          12,
+          12,
+          11,
+          10,
+          8,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          4
+        ],
+        "modularity": 0.5932,
+        "ari": 0.2496,
+        "nmi": 0.7988,
+        "baseline_random": {
+          "n_draws": 1000,
+          "ari_mean": 0.0001,
+          "ari_std": 0.0065,
+          "ari_p95": 0.011,
+          "ari_max": 0.0289,
+          "nmi_mean": 0.5743,
+          "nmi_std": 0.0064,
+          "n_draws_ge_observed": 0,
+          "p_value_empirical": 0.001
+        },
+        "nmi_reference_points": {
+          "identique_aux_proprietaires": 1.0,
+          "une_seule_communaute": 0.0,
+          "tous_singletons": 0.857
+        }
+      },
+      "gn_modularity_history": [
+        {
+          "removed": 0,
+          "n_components": 35,
+          "modularity": 0.221495
+        },
+        {
+          "removed": 1,
+          "n_components": 35,
+          "modularity": 0.221495
+        },
+        {
+          "removed": 2,
+          "n_components": 35,
+          "modularity": 0.221495
+        },
+        {
+          "removed": 3,
+          "n_components": 35,
+          "modularity": 0.221495
+        },
+        {
+          "removed": 4,
+          "n_components": 36,
+          "modularity": 0.419635
+        },
+        {
+          "removed": 5,
+          "n_components": 37,
+          "modularity": 0.422387
+        },
+        {
+          "removed": 6,
+          "n_components": 37,
+          "modularity": 0.422387
+        },
+        {
+          "removed": 7,
+          "n_components": 37,
+          "modularity": 0.422387
+        },
+        {
+          "removed": 8,
+          "n_components": 37,
+          "modularity": 0.422387
+        },
+        {
+          "removed": 9,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 10,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 11,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 12,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 13,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 14,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 15,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 16,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 17,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 18,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 19,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 20,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 21,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 22,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 23,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 24,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 25,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 26,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 27,
+          "n_components": 38,
+          "modularity": 0.43065
+        },
+        {
+          "removed": 28,
+          "n_components": 39,
+          "modularity": 0.536906
+        },
+        {
+          "removed": 29,
+          "n_components": 39,
+          "modularity": 0.536906
+        },
+        {
+          "removed": 30,
+          "n_components": 40,
+          "modularity": 0.544161
+        },
+        {
+          "removed": 31,
+          "n_components": 40,
+          "modularity": 0.544161
+        },
+        {
+          "removed": 32,
+          "n_components": 40,
+          "modularity": 0.544161
+        },
+        {
+          "removed": 33,
+          "n_components": 40,
+          "modularity": 0.544161
+        },
+        {
+          "removed": 34,
+          "n_components": 40,
+          "modularity": 0.544161
+        },
+        {
+          "removed": 35,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 36,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 37,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 38,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 39,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 40,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 41,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 42,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 43,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 44,
+          "n_components": 41,
+          "modularity": 0.546626
+        },
+        {
+          "removed": 45,
+          "n_components": 42,
+          "modularity": 0.560029
+        },
+        {
+          "removed": 46,
+          "n_components": 42,
+          "modularity": 0.560029
+        },
+        {
+          "removed": 47,
+          "n_components": 43,
+          "modularity": 0.558651
+        },
+        {
+          "removed": 48,
+          "n_components": 43,
+          "modularity": 0.558651
+        },
+        {
+          "removed": 49,
+          "n_components": 44,
+          "modularity": 0.558238
+        },
+        {
+          "removed": 50,
+          "n_components": 45,
+          "modularity": 0.557826
+        },
+        {
+          "removed": 51,
+          "n_components": 45,
+          "modularity": 0.557826
+        },
+        {
+          "removed": 52,
+          "n_components": 46,
+          "modularity": 0.556998
+        },
+        {
+          "removed": 53,
+          "n_components": 46,
+          "modularity": 0.556998
+        },
+        {
+          "removed": 54,
+          "n_components": 46,
+          "modularity": 0.556998
+        },
+        {
+          "removed": 55,
+          "n_components": 46,
+          "modularity": 0.556998
+        },
+        {
+          "removed": 56,
+          "n_components": 46,
+          "modularity": 0.556998
+        },
+        {
+          "removed": 57,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 58,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 59,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 60,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 61,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 62,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 63,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 64,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 65,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 66,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 67,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 68,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 69,
+          "n_components": 47,
+          "modularity": 0.56751
+        },
+        {
+          "removed": 70,
+          "n_components": 48,
+          "modularity": 0.579884
+        },
+        {
+          "removed": 71,
+          "n_components": 48,
+          "modularity": 0.579884
+        },
+        {
+          "removed": 72,
+          "n_components": 49,
+          "modularity": 0.578692
+        },
+        {
+          "removed": 73,
+          "n_components": 50,
+          "modularity": 0.577738
+        },
+        {
+          "removed": 74,
+          "n_components": 50,
+          "modularity": 0.577738
+        },
+        {
+          "removed": 75,
+          "n_components": 51,
+          "modularity": 0.576832
+        },
+        {
+          "removed": 76,
+          "n_components": 51,
+          "modularity": 0.576832
+        },
+        {
+          "removed": 77,
+          "n_components": 51,
+          "modularity": 0.576832
+        },
+        {
+          "removed": 78,
+          "n_components": 51,
+          "modularity": 0.576832
+        },
+        {
+          "removed": 79,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 80,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 81,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 82,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 83,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 84,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 85,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 86,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 87,
+          "n_components": 52,
+          "modularity": 0.575923
+        },
+        {
+          "removed": 88,
+          "n_components": 53,
+          "modularity": 0.582018
+        },
+        {
+          "removed": 89,
+          "n_components": 53,
+          "modularity": 0.582018
+        },
+        {
+          "removed": 90,
+          "n_components": 53,
+          "modularity": 0.582018
+        },
+        {
+          "removed": 91,
+          "n_components": 53,
+          "modularity": 0.582018
+        },
+        {
+          "removed": 92,
+          "n_components": 54,
+          "modularity": 0.579324
+        },
+        {
+          "removed": 93,
+          "n_components": 54,
+          "modularity": 0.579324
+        },
+        {
+          "removed": 94,
+          "n_components": 55,
+          "modularity": 0.578377
+        },
+        {
+          "removed": 95,
+          "n_components": 55,
+          "modularity": 0.578377
+        },
+        {
+          "removed": 96,
+          "n_components": 56,
+          "modularity": 0.578012
+        },
+        {
+          "removed": 97,
+          "n_components": 56,
+          "modularity": 0.578012
+        },
+        {
+          "removed": 98,
+          "n_components": 56,
+          "modularity": 0.578012
+        },
+        {
+          "removed": 99,
+          "n_components": 56,
+          "modularity": 0.578012
+        },
+        {
+          "removed": 100,
+          "n_components": 57,
+          "modularity": 0.57458
+        },
+        {
+          "removed": 101,
+          "n_components": 58,
+          "modularity": 0.57355
+        },
+        {
+          "removed": 102,
+          "n_components": 59,
+          "modularity": 0.572515
+        },
+        {
+          "removed": 103,
+          "n_components": 59,
+          "modularity": 0.572515
+        },
+        {
+          "removed": 104,
+          "n_components": 59,
+          "modularity": 0.572515
+        },
+        {
+          "removed": 105,
+          "n_components": 60,
+          "modularity": 0.570599
+        },
+        {
+          "removed": 106,
+          "n_components": 61,
+          "modularity": 0.569572
+        },
+        {
+          "removed": 107,
+          "n_components": 61,
+          "modularity": 0.569572
+        },
+        {
+          "removed": 108,
+          "n_components": 61,
+          "modularity": 0.569572
+        },
+        {
+          "removed": 109,
+          "n_components": 61,
+          "modularity": 0.569572
+        },
+        {
+          "removed": 110,
+          "n_components": 61,
+          "modularity": 0.569572
+        },
+        {
+          "removed": 111,
+          "n_components": 62,
+          "modularity": 0.570152
+        },
+        {
+          "removed": 112,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 113,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 114,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 115,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 116,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 117,
+          "n_components": 63,
+          "modularity": 0.569112
+        },
+        {
+          "removed": 118,
+          "n_components": 64,
+          "modularity": 0.566201
+        },
+        {
+          "removed": 119,
+          "n_components": 64,
+          "modularity": 0.566201
+        },
+        {
+          "removed": 120,
+          "n_components": 65,
+          "modularity": 0.564161
+        },
+        {
+          "removed": 121,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 122,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 123,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 124,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 125,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 126,
+          "n_components": 66,
+          "modularity": 0.563139
+        },
+        {
+          "removed": 127,
+          "n_components": 67,
+          "modularity": 0.557127
+        },
+        {
+          "removed": 128,
+          "n_components": 68,
+          "modularity": 0.556076
+        },
+        {
+          "removed": 129,
+          "n_components": 69,
+          "modularity": 0.555023
+        },
+        {
+          "removed": 130,
+          "n_components": 69,
+          "modularity": 0.555023
+        },
+        {
+          "removed": 131,
+          "n_components": 69,
+          "modularity": 0.555023
+        },
+        {
+          "removed": 132,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 133,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 134,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 135,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 136,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 137,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 138,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 139,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 140,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 141,
+          "n_components": 70,
+          "modularity": 0.552047
+        },
+        {
+          "removed": 142,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 143,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 144,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 145,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 146,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 147,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 148,
+          "n_components": 71,
+          "modularity": 0.547139
+        },
+        {
+          "removed": 149,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 150,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 151,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 152,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 153,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 154,
+          "n_components": 72,
+          "modularity": 0.540869
+        },
+        {
+          "removed": 155,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 156,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 157,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 158,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 159,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 160,
+          "n_components": 73,
+          "modularity": 0.534762
+        },
+        {
+          "removed": 161,
+          "n_components": 74,
+          "modularity": 0.529065
+        },
+        {
+          "removed": 162,
+          "n_components": 74,
+          "modularity": 0.529065
+        },
+        {
+          "removed": 163,
+          "n_components": 74,
+          "modularity": 0.529065
+        },
+        {
+          "removed": 164,
+          "n_components": 75,
+          "modularity": 0.526
+        },
+        {
+          "removed": 165,
+          "n_components": 75,
+          "modularity": 0.526
+        },
+        {
+          "removed": 166,
+          "n_components": 76,
+          "modularity": 0.523913
+        },
+        {
+          "removed": 167,
+          "n_components": 76,
+          "modularity": 0.523913
+        },
+        {
+          "removed": 168,
+          "n_components": 77,
+          "modularity": 0.521826
+        },
+        {
+          "removed": 169,
+          "n_components": 78,
+          "modularity": 0.52077
+        },
+        {
+          "removed": 170,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 171,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 172,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 173,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 174,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 175,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 176,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 177,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 178,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 179,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 180,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 181,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 182,
+          "n_components": 79,
+          "modularity": 0.519718
+        },
+        {
+          "removed": 183,
+          "n_components": 80,
+          "modularity": 0.514902
+        },
+        {
+          "removed": 184,
+          "n_components": 80,
+          "modularity": 0.514902
+        },
+        {
+          "removed": 185,
+          "n_components": 81,
+          "modularity": 0.512844
+        },
+        {
+          "removed": 186,
+          "n_components": 81,
+          "modularity": 0.512844
+        },
+        {
+          "removed": 187,
+          "n_components": 81,
+          "modularity": 0.512844
+        },
+        {
+          "removed": 188,
+          "n_components": 82,
+          "modularity": 0.50975
+        },
+        {
+          "removed": 189,
+          "n_components": 82,
+          "modularity": 0.50975
+        },
+        {
+          "removed": 190,
+          "n_components": 83,
+          "modularity": 0.50769
+        },
+        {
+          "removed": 191,
+          "n_components": 83,
+          "modularity": 0.50769
+        },
+        {
+          "removed": 192,
+          "n_components": 83,
+          "modularity": 0.50769
+        },
+        {
+          "removed": 193,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 194,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 195,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 196,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 197,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 198,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 199,
+          "n_components": 84,
+          "modularity": 0.503745
+        },
+        {
+          "removed": 200,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 201,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 202,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 203,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 204,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 205,
+          "n_components": 85,
+          "modularity": 0.496952
+        },
+        {
+          "removed": 206,
+          "n_components": 86,
+          "modularity": 0.49132
+        },
+        {
+          "removed": 207,
+          "n_components": 86,
+          "modularity": 0.49132
+        },
+        {
+          "removed": 208,
+          "n_components": 86,
+          "modularity": 0.49132
+        },
+        {
+          "removed": 209,
+          "n_components": 86,
+          "modularity": 0.49132
+        },
+        {
+          "removed": 210,
+          "n_components": 86,
+          "modularity": 0.49132
+        },
+        {
+          "removed": 211,
+          "n_components": 87,
+          "modularity": 0.486754
+        },
+        {
+          "removed": 212,
+          "n_components": 87,
+          "modularity": 0.486754
+        },
+        {
+          "removed": 213,
+          "n_components": 87,
+          "modularity": 0.486754
+        },
+        {
+          "removed": 214,
+          "n_components": 88,
+          "modularity": 0.483654
+        },
+        {
+          "removed": 215,
+          "n_components": 88,
+          "modularity": 0.483654
+        },
+        {
+          "removed": 216,
+          "n_components": 89,
+          "modularity": 0.481601
+        },
+        {
+          "removed": 217,
+          "n_components": 89,
+          "modularity": 0.481601
+        },
+        {
+          "removed": 218,
+          "n_components": 90,
+          "modularity": 0.479515
+        },
+        {
+          "removed": 219,
+          "n_components": 90,
+          "modularity": 0.479515
+        },
+        {
+          "removed": 220,
+          "n_components": 90,
+          "modularity": 0.479515
+        },
+        {
+          "removed": 221,
+          "n_components": 90,
+          "modularity": 0.479515
+        },
+        {
+          "removed": 222,
+          "n_components": 91,
+          "modularity": 0.475533
+        },
+        {
+          "removed": 223,
+          "n_components": 92,
+          "modularity": 0.474475
+        },
+        {
+          "removed": 224,
+          "n_components": 92,
+          "modularity": 0.474475
+        },
+        {
+          "removed": 225,
+          "n_components": 93,
+          "modularity": 0.472383
+        },
+        {
+          "removed": 226,
+          "n_components": 94,
+          "modularity": 0.471324
+        },
+        {
+          "removed": 227,
+          "n_components": 94,
+          "modularity": 0.471324
+        },
+        {
+          "removed": 228,
+          "n_components": 94,
+          "modularity": 0.471324
+        },
+        {
+          "removed": 229,
+          "n_components": 94,
+          "modularity": 0.471324
+        },
+        {
+          "removed": 230,
+          "n_components": 95,
+          "modularity": 0.467229
+        },
+        {
+          "removed": 231,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 232,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 233,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 234,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 235,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 236,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 237,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 238,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 239,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 240,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 241,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 242,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 243,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 244,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 245,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 246,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 247,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 248,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 249,
+          "n_components": 96,
+          "modularity": 0.46617
+        },
+        {
+          "removed": 250,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 251,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 252,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 253,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 254,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 255,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 256,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 257,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 258,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 259,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 260,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 261,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 262,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 263,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 264,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 265,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 266,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 267,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 268,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 269,
+          "n_components": 97,
+          "modularity": 0.458617
+        },
+        {
+          "removed": 270,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 271,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 272,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 273,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 274,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 275,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 276,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 277,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 278,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 279,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 280,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 281,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 282,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 283,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 284,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 285,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 286,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 287,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 288,
+          "n_components": 98,
+          "modularity": 0.449707
+        },
+        {
+          "removed": 289,
+          "n_components": 99,
+          "modularity": 0.442068
+        },
+        {
+          "removed": 290,
+          "n_components": 99,
+          "modularity": 0.442068
+        },
+        {
+          "removed": 291,
+          "n_components": 100,
+          "modularity": 0.439956
+        },
+        {
+          "removed": 292,
+          "n_components": 100,
+          "modularity": 0.439956
+        },
+        {
+          "removed": 293,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 294,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 295,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 296,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 297,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 298,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 299,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 300,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 301,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 302,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 303,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 304,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 305,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 306,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 307,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 308,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 309,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 310,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 311,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 312,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 313,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 314,
+          "n_components": 101,
+          "modularity": 0.437844
+        },
+        {
+          "removed": 315,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 316,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 317,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 318,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 319,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 320,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 321,
+          "n_components": 102,
+          "modularity": 0.429157
+        },
+        {
+          "removed": 322,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 323,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 324,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 325,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 326,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 327,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 328,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 329,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 330,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 331,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 332,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 333,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 334,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 335,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 336,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 337,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 338,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 339,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 340,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 341,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 342,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 343,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 344,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 345,
+          "n_components": 103,
+          "modularity": 0.422509
+        },
+        {
+          "removed": 346,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 347,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 348,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 349,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 350,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 351,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 352,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 353,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 354,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 355,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 356,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 357,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 358,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 359,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 360,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 361,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 362,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 363,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 364,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 365,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 366,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 367,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 368,
+          "n_components": 104,
+          "modularity": 0.410281
+        },
+        {
+          "removed": 369,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 370,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 371,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 372,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 373,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 374,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 375,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 376,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 377,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 378,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 379,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 380,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 381,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 382,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 383,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 384,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 385,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 386,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 387,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 388,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 389,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 390,
+          "n_components": 105,
+          "modularity": 0.400532
+        },
+        {
+          "removed": 391,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 392,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 393,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 394,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 395,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 396,
+          "n_components": 106,
+          "modularity": 0.392176
+        },
+        {
+          "removed": 397,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 398,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 399,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 400,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 401,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 402,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 403,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 404,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 405,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 406,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 407,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 408,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 409,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 410,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 411,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 412,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 413,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 414,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 415,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 416,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 417,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 418,
+          "n_components": 107,
+          "modularity": 0.386016
+        },
+        {
+          "removed": 419,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 420,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 421,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 422,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 423,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 424,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 425,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 426,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 427,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 428,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 429,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 430,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 431,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 432,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 433,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 434,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 435,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 436,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 437,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 438,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 439,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 440,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 441,
+          "n_components": 108,
+          "modularity": 0.377879
+        },
+        {
+          "removed": 442,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 443,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 444,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 445,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 446,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 447,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 448,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 449,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 450,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 451,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 452,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 453,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 454,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 455,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 456,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 457,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 458,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 459,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 460,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 461,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 462,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 463,
+          "n_components": 109,
+          "modularity": 0.367597
+        },
+        {
+          "removed": 464,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 465,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 466,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 467,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 468,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 469,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 470,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 471,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 472,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 473,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 474,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 475,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 476,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 477,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 478,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 479,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 480,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 481,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 482,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 483,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 484,
+          "n_components": 110,
+          "modularity": 0.35697
+        },
+        {
+          "removed": 485,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 486,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 487,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 488,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 489,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 490,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 491,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 492,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 493,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 494,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 495,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 496,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 497,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 498,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 499,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 500,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 501,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 502,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 503,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 504,
+          "n_components": 111,
+          "modularity": 0.347188
+        },
+        {
+          "removed": 505,
+          "n_components": 112,
+          "modularity": 0.337513
+        },
+        {
+          "removed": 506,
+          "n_components": 113,
+          "modularity": 0.336458
+        },
+        {
+          "removed": 507,
+          "n_components": 114,
+          "modularity": 0.3354
+        },
+        {
+          "removed": 508,
+          "n_components": 114,
+          "modularity": 0.3354
+        },
+        {
+          "removed": 509,
+          "n_components": 115,
+          "modularity": 0.333298
+        },
+        {
+          "removed": 510,
+          "n_components": 115,
+          "modularity": 0.333298
+        },
+        {
+          "removed": 511,
+          "n_components": 115,
+          "modularity": 0.333298
+        },
+        {
+          "removed": 512,
+          "n_components": 116,
+          "modularity": 0.330161
+        },
+        {
+          "removed": 513,
+          "n_components": 116,
+          "modularity": 0.330161
+        },
+        {
+          "removed": 514,
+          "n_components": 116,
+          "modularity": 0.330161
+        },
+        {
+          "removed": 515,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 516,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 517,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 518,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 519,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 520,
+          "n_components": 117,
+          "modularity": 0.326995
+        },
+        {
+          "removed": 521,
+          "n_components": 118,
+          "modularity": 0.320913
+        },
+        {
+          "removed": 522,
+          "n_components": 118,
+          "modularity": 0.320913
+        },
+        {
+          "removed": 523,
+          "n_components": 118,
+          "modularity": 0.320913
+        },
+        {
+          "removed": 524,
+          "n_components": 118,
+          "modularity": 0.320913
+        },
+        {
+          "removed": 525,
+          "n_components": 118,
+          "modularity": 0.320913
+        },
+        {
+          "removed": 526,
+          "n_components": 119,
+          "modularity": 0.3158
+        },
+        {
+          "removed": 527,
+          "n_components": 119,
+          "modularity": 0.3158
+        },
+        {
+          "removed": 528,
+          "n_components": 119,
+          "modularity": 0.3158
+        },
+        {
+          "removed": 529,
+          "n_components": 119,
+          "modularity": 0.3158
+        },
+        {
+          "removed": 530,
+          "n_components": 120,
+          "modularity": 0.311738
+        },
+        {
+          "removed": 531,
+          "n_components": 120,
+          "modularity": 0.311738
+        },
+        {
+          "removed": 532,
+          "n_components": 120,
+          "modularity": 0.311738
+        },
+        {
+          "removed": 533,
+          "n_components": 121,
+          "modularity": 0.308665
+        },
+        {
+          "removed": 534,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 535,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 536,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 537,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 538,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 539,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 540,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 541,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 542,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 543,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 544,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 545,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 546,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 547,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 548,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 549,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 550,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 551,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 552,
+          "n_components": 122,
+          "modularity": 0.307613
+        },
+        {
+          "removed": 553,
+          "n_components": 123,
+          "modularity": 0.298746
+        },
+        {
+          "removed": 554,
+          "n_components": 123,
+          "modularity": 0.298746
+        },
+        {
+          "removed": 555,
+          "n_components": 123,
+          "modularity": 0.298746
+        },
+        {
+          "removed": 556,
+          "n_components": 124,
+          "modularity": 0.29558
+        },
+        {
+          "removed": 557,
+          "n_components": 124,
+          "modularity": 0.29558
+        },
+        {
+          "removed": 558,
+          "n_components": 124,
+          "modularity": 0.29558
+        },
+        {
+          "removed": 559,
+          "n_components": 124,
+          "modularity": 0.29558
+        },
+        {
+          "removed": 560,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 561,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 562,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 563,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 564,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 565,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 566,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 567,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 568,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 569,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 570,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 571,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 572,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 573,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 574,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 575,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 576,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 577,
+          "n_components": 125,
+          "modularity": 0.291426
+        },
+        {
+          "removed": 578,
+          "n_components": 126,
+          "modularity": 0.282701
+        },
+        {
+          "removed": 579,
+          "n_components": 127,
+          "modularity": 0.281642
+        },
+        {
+          "removed": 580,
+          "n_components": 127,
+          "modularity": 0.281642
+        },
+        {
+          "removed": 581,
+          "n_components": 128,
+          "modularity": 0.279525
+        },
+        {
+          "removed": 582,
+          "n_components": 129,
+          "modularity": 0.278467
+        },
+        {
+          "removed": 583,
+          "n_components": 129,
+          "modularity": 0.278467
+        },
+        {
+          "removed": 584,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 585,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 586,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 587,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 588,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 589,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 590,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 591,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 592,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 593,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 594,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 595,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 596,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 597,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 598,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 599,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 600,
+          "n_components": 130,
+          "modularity": 0.276356
+        },
+        {
+          "removed": 601,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 602,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 603,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 604,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 605,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 606,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 607,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 608,
+          "n_components": 131,
+          "modularity": 0.268117
+        },
+        {
+          "removed": 609,
+          "n_components": 132,
+          "modularity": 0.260221
+        },
+        {
+          "removed": 610,
+          "n_components": 132,
+          "modularity": 0.260221
+        },
+        {
+          "removed": 611,
+          "n_components": 133,
+          "modularity": 0.258135
+        },
+        {
+          "removed": 612,
+          "n_components": 134,
+          "modularity": 0.257075
+        },
+        {
+          "removed": 613,
+          "n_components": 135,
+          "modularity": 0.256015
+        },
+        {
+          "removed": 614,
+          "n_components": 135,
+          "modularity": 0.256015
+        },
+        {
+          "removed": 615,
+          "n_components": 136,
+          "modularity": 0.253899
+        },
+        {
+          "removed": 616,
+          "n_components": 137,
+          "modularity": 0.252841
+        },
+        {
+          "removed": 617,
+          "n_components": 137,
+          "modularity": 0.252841
+        },
+        {
+          "removed": 618,
+          "n_components": 137,
+          "modularity": 0.252841
+        },
+        {
+          "removed": 619,
+          "n_components": 138,
+          "modularity": 0.249727
+        },
+        {
+          "removed": 620,
+          "n_components": 139,
+          "modularity": 0.248667
+        },
+        {
+          "removed": 621,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 622,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 623,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 624,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 625,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 626,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 627,
+          "n_components": 140,
+          "modularity": 0.247607
+        },
+        {
+          "removed": 628,
+          "n_components": 141,
+          "modularity": 0.240619
+        },
+        {
+          "removed": 629,
+          "n_components": 141,
+          "modularity": 0.240619
+        },
+        {
+          "removed": 630,
+          "n_components": 141,
+          "modularity": 0.240619
+        },
+        {
+          "removed": 631,
+          "n_components": 141,
+          "modularity": 0.240619
+        },
+        {
+          "removed": 632,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 633,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 634,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 635,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 636,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 637,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 638,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 639,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 640,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 641,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 642,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 643,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 644,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 645,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 646,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 647,
+          "n_components": 142,
+          "modularity": 0.236514
+        },
+        {
+          "removed": 648,
+          "n_components": 143,
+          "modularity": 0.227396
+        },
+        {
+          "removed": 649,
+          "n_components": 144,
+          "modularity": 0.226336
+        },
+        {
+          "removed": 650,
+          "n_components": 145,
+          "modularity": 0.225277
+        },
+        {
+          "removed": 651,
+          "n_components": 145,
+          "modularity": 0.225277
+        },
+        {
+          "removed": 652,
+          "n_components": 145,
+          "modularity": 0.225277
+        },
+        {
+          "removed": 653,
+          "n_components": 146,
+          "modularity": 0.222114
+        },
+        {
+          "removed": 654,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 655,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 656,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 657,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 658,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 659,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 660,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 661,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 662,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 663,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 664,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 665,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 666,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 667,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 668,
+          "n_components": 147,
+          "modularity": 0.221055
+        },
+        {
+          "removed": 669,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 670,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 671,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 672,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 673,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 674,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 675,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 676,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 677,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 678,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 679,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 680,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 681,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 682,
+          "n_components": 148,
+          "modularity": 0.213619
+        },
+        {
+          "removed": 683,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 684,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 685,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 686,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 687,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 688,
+          "n_components": 149,
+          "modularity": 0.206704
+        },
+        {
+          "removed": 689,
+          "n_components": 150,
+          "modularity": 0.201029
+        },
+        {
+          "removed": 690,
+          "n_components": 150,
+          "modularity": 0.201029
+        },
+        {
+          "removed": 691,
+          "n_components": 150,
+          "modularity": 0.201029
+        },
+        {
+          "removed": 692,
+          "n_components": 151,
+          "modularity": 0.197923
+        },
+        {
+          "removed": 693,
+          "n_components": 151,
+          "modularity": 0.197923
+        },
+        {
+          "removed": 694,
+          "n_components": 152,
+          "modularity": 0.195849
+        },
+        {
+          "removed": 695,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 696,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 697,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 698,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 699,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 700,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 701,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 702,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 703,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 704,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 705,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 706,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 707,
+          "n_components": 153,
+          "modularity": 0.194789
+        },
+        {
+          "removed": 708,
+          "n_components": 154,
+          "modularity": 0.188833
+        },
+        {
+          "removed": 709,
+          "n_components": 154,
+          "modularity": 0.188833
+        },
+        {
+          "removed": 710,
+          "n_components": 155,
+          "modularity": 0.186719
+        },
+        {
+          "removed": 711,
+          "n_components": 156,
+          "modularity": 0.185663
+        },
+        {
+          "removed": 712,
+          "n_components": 156,
+          "modularity": 0.185663
+        },
+        {
+          "removed": 713,
+          "n_components": 157,
+          "modularity": 0.183552
+        },
+        {
+          "removed": 714,
+          "n_components": 158,
+          "modularity": 0.182498
+        },
+        {
+          "removed": 715,
+          "n_components": 158,
+          "modularity": 0.182498
+        },
+        {
+          "removed": 716,
+          "n_components": 158,
+          "modularity": 0.182498
+        },
+        {
+          "removed": 717,
+          "n_components": 158,
+          "modularity": 0.182498
+        },
+        {
+          "removed": 718,
+          "n_components": 158,
+          "modularity": 0.182498
+        },
+        {
+          "removed": 719,
+          "n_components": 159,
+          "modularity": 0.177598
+        },
+        {
+          "removed": 720,
+          "n_components": 159,
+          "modularity": 0.177598
+        },
+        {
+          "removed": 721,
+          "n_components": 159,
+          "modularity": 0.177598
+        },
+        {
+          "removed": 722,
+          "n_components": 159,
+          "modularity": 0.177598
+        },
+        {
+          "removed": 723,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 724,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 725,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 726,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 727,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 728,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 729,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 730,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 731,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 732,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 733,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 734,
+          "n_components": 160,
+          "modularity": 0.173679
+        },
+        {
+          "removed": 735,
+          "n_components": 161,
+          "modularity": 0.16797
+        },
+        {
+          "removed": 736,
+          "n_components": 161,
+          "modularity": 0.16797
+        },
+        {
+          "removed": 737,
+          "n_components": 162,
+          "modularity": 0.165858
+        },
+        {
+          "removed": 738,
+          "n_components": 163,
+          "modularity": 0.164798
+        },
+        {
+          "removed": 739,
+          "n_components": 163,
+          "modularity": 0.164798
+        },
+        {
+          "removed": 740,
+          "n_components": 163,
+          "modularity": 0.164798
+        },
+        {
+          "removed": 741,
+          "n_components": 164,
+          "modularity": 0.161842
+        },
+        {
+          "removed": 742,
+          "n_components": 164,
+          "modularity": 0.161842
+        },
+        {
+          "removed": 743,
+          "n_components": 165,
+          "modularity": 0.159797
+        },
+        {
+          "removed": 744,
+          "n_components": 166,
+          "modularity": 0.158737
+        },
+        {
+          "removed": 745,
+          "n_components": 166,
+          "modularity": 0.158737
+        },
+        {
+          "removed": 746,
+          "n_components": 166,
+          "modularity": 0.158737
+        },
+        {
+          "removed": 747,
+          "n_components": 166,
+          "modularity": 0.158737
+        },
+        {
+          "removed": 748,
+          "n_components": 167,
+          "modularity": 0.154552
+        },
+        {
+          "removed": 749,
+          "n_components": 167,
+          "modularity": 0.154552
+        },
+        {
+          "removed": 750,
+          "n_components": 167,
+          "modularity": 0.154552
+        },
+        {
+          "removed": 751,
+          "n_components": 168,
+          "modularity": 0.151437
+        },
+        {
+          "removed": 752,
+          "n_components": 168,
+          "modularity": 0.151437
+        },
+        {
+          "removed": 753,
+          "n_components": 169,
+          "modularity": 0.149354
+        },
+        {
+          "removed": 754,
+          "n_components": 170,
+          "modularity": 0.14831
+        },
+        {
+          "removed": 755,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 756,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 757,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 758,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 759,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 760,
+          "n_components": 171,
+          "modularity": 0.147251
+        },
+        {
+          "removed": 761,
+          "n_components": 172,
+          "modularity": 0.141049
+        },
+        {
+          "removed": 762,
+          "n_components": 172,
+          "modularity": 0.141049
+        },
+        {
+          "removed": 763,
+          "n_components": 172,
+          "modularity": 0.141049
+        },
+        {
+          "removed": 764,
+          "n_components": 172,
+          "modularity": 0.141049
+        },
+        {
+          "removed": 765,
+          "n_components": 172,
+          "modularity": 0.141049
+        },
+        {
+          "removed": 766,
+          "n_components": 173,
+          "modularity": 0.135896
+        },
+        {
+          "removed": 767,
+          "n_components": 173,
+          "modularity": 0.135896
+        },
+        {
+          "removed": 768,
+          "n_components": 173,
+          "modularity": 0.135896
+        },
+        {
+          "removed": 769,
+          "n_components": 173,
+          "modularity": 0.135896
+        },
+        {
+          "removed": 770,
+          "n_components": 174,
+          "modularity": 0.131766
+        },
+        {
+          "removed": 771,
+          "n_components": 174,
+          "modularity": 0.131766
+        },
+        {
+          "removed": 772,
+          "n_components": 174,
+          "modularity": 0.131766
+        },
+        {
+          "removed": 773,
+          "n_components": 175,
+          "modularity": 0.128649
+        },
+        {
+          "removed": 774,
+          "n_components": 175,
+          "modularity": 0.128649
+        },
+        {
+          "removed": 775,
+          "n_components": 176,
+          "modularity": 0.126572
+        },
+        {
+          "removed": 776,
+          "n_components": 177,
+          "modularity": 0.125535
+        },
+        {
+          "removed": 777,
+          "n_components": 178,
+          "modularity": 0.124476
+        },
+        {
+          "removed": 778,
+          "n_components": 178,
+          "modularity": 0.124476
+        },
+        {
+          "removed": 779,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 780,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 781,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 782,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 783,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 784,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 785,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 786,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 787,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 788,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 789,
+          "n_components": 179,
+          "modularity": 0.122372
+        },
+        {
+          "removed": 790,
+          "n_components": 180,
+          "modularity": 0.117148
+        },
+        {
+          "removed": 791,
+          "n_components": 181,
+          "modularity": 0.116088
+        },
+        {
+          "removed": 792,
+          "n_components": 182,
+          "modularity": 0.115029
+        },
+        {
+          "removed": 793,
+          "n_components": 182,
+          "modularity": 0.115029
+        },
+        {
+          "removed": 794,
+          "n_components": 182,
+          "modularity": 0.115029
+        },
+        {
+          "removed": 795,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 796,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 797,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 798,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 799,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 800,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 801,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 802,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 803,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 804,
+          "n_components": 183,
+          "modularity": 0.111872
+        },
+        {
+          "removed": 805,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 806,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 807,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 808,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 809,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 810,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 811,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 812,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 813,
+          "n_components": 184,
+          "modularity": 0.107462
+        },
+        {
+          "removed": 814,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 815,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 816,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 817,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 818,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 819,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 820,
+          "n_components": 185,
+          "modularity": 0.102877
+        },
+        {
+          "removed": 821,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 822,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 823,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 824,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 825,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 826,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 827,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 828,
+          "n_components": 186,
+          "modularity": 0.095738
+        },
+        {
+          "removed": 829,
+          "n_components": 187,
+          "modularity": 0.092097
+        },
+        {
+          "removed": 830,
+          "n_components": 187,
+          "modularity": 0.092097
+        },
+        {
+          "removed": 831,
+          "n_components": 187,
+          "modularity": 0.092097
+        },
+        {
+          "removed": 832,
+          "n_components": 188,
+          "modularity": 0.088986
+        },
+        {
+          "removed": 833,
+          "n_components": 188,
+          "modularity": 0.088986
+        },
+        {
+          "removed": 834,
+          "n_components": 188,
+          "modularity": 0.088986
+        },
+        {
+          "removed": 835,
+          "n_components": 188,
+          "modularity": 0.088986
+        },
+        {
+          "removed": 836,
+          "n_components": 189,
+          "modularity": 0.084781
+        },
+        {
+          "removed": 837,
+          "n_components": 190,
+          "modularity": 0.083721
+        },
+        {
+          "removed": 838,
+          "n_components": 191,
+          "modularity": 0.082665
+        },
+        {
+          "removed": 839,
+          "n_components": 191,
+          "modularity": 0.082665
+        },
+        {
+          "removed": 840,
+          "n_components": 191,
+          "modularity": 0.082665
+        },
+        {
+          "removed": 841,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 842,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 843,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 844,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 845,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 846,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 847,
+          "n_components": 192,
+          "modularity": 0.079526
+        },
+        {
+          "removed": 848,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 849,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 850,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 851,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 852,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 853,
+          "n_components": 193,
+          "modularity": 0.076334
+        },
+        {
+          "removed": 854,
+          "n_components": 194,
+          "modularity": 0.070229
+        },
+        {
+          "removed": 855,
+          "n_components": 194,
+          "modularity": 0.070229
+        },
+        {
+          "removed": 856,
+          "n_components": 194,
+          "modularity": 0.070229
+        },
+        {
+          "removed": 857,
+          "n_components": 194,
+          "modularity": 0.070229
+        },
+        {
+          "removed": 858,
+          "n_components": 194,
+          "modularity": 0.070229
+        },
+        {
+          "removed": 859,
+          "n_components": 195,
+          "modularity": 0.065098
+        },
+        {
+          "removed": 860,
+          "n_components": 196,
+          "modularity": 0.064038
+        },
+        {
+          "removed": 861,
+          "n_components": 196,
+          "modularity": 0.064038
+        },
+        {
+          "removed": 862,
+          "n_components": 196,
+          "modularity": 0.064038
+        },
+        {
+          "removed": 863,
+          "n_components": 197,
+          "modularity": 0.060884
+        },
+        {
+          "removed": 864,
+          "n_components": 197,
+          "modularity": 0.060884
+        },
+        {
+          "removed": 865,
+          "n_components": 197,
+          "modularity": 0.060884
+        },
+        {
+          "removed": 866,
+          "n_components": 197,
+          "modularity": 0.060884
+        },
+        {
+          "removed": 867,
+          "n_components": 198,
+          "modularity": 0.056777
+        },
+        {
+          "removed": 868,
+          "n_components": 198,
+          "modularity": 0.056777
+        },
+        {
+          "removed": 869,
+          "n_components": 199,
+          "modularity": 0.054666
+        },
+        {
+          "removed": 870,
+          "n_components": 200,
+          "modularity": 0.053611
+        },
+        {
+          "removed": 871,
+          "n_components": 200,
+          "modularity": 0.053611
+        },
+        {
+          "removed": 872,
+          "n_components": 200,
+          "modularity": 0.053611
+        },
+        {
+          "removed": 873,
+          "n_components": 201,
+          "modularity": 0.050448
+        },
+        {
+          "removed": 874,
+          "n_components": 201,
+          "modularity": 0.050448
+        },
+        {
+          "removed": 875,
+          "n_components": 202,
+          "modularity": 0.048344
+        },
+        {
+          "removed": 876,
+          "n_components": 202,
+          "modularity": 0.048344
+        },
+        {
+          "removed": 877,
+          "n_components": 202,
+          "modularity": 0.048344
+        },
+        {
+          "removed": 878,
+          "n_components": 203,
+          "modularity": 0.045253
+        },
+        {
+          "removed": 879,
+          "n_components": 203,
+          "modularity": 0.045253
+        },
+        {
+          "removed": 880,
+          "n_components": 204,
+          "modularity": 0.0432
+        },
+        {
+          "removed": 881,
+          "n_components": 204,
+          "modularity": 0.0432
+        },
+        {
+          "removed": 882,
+          "n_components": 205,
+          "modularity": 0.041088
+        },
+        {
+          "removed": 883,
+          "n_components": 205,
+          "modularity": 0.041088
+        },
+        {
+          "removed": 884,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 885,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 886,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 887,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 888,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 889,
+          "n_components": 206,
+          "modularity": 0.038995
+        },
+        {
+          "removed": 890,
+          "n_components": 207,
+          "modularity": 0.036251
+        },
+        {
+          "removed": 891,
+          "n_components": 207,
+          "modularity": 0.036251
+        },
+        {
+          "removed": 892,
+          "n_components": 208,
+          "modularity": 0.03414
+        },
+        {
+          "removed": 893,
+          "n_components": 209,
+          "modularity": 0.033085
+        },
+        {
+          "removed": 894,
+          "n_components": 209,
+          "modularity": 0.033085
+        },
+        {
+          "removed": 895,
+          "n_components": 210,
+          "modularity": 0.031031
+        },
+        {
+          "removed": 896,
+          "n_components": 210,
+          "modularity": 0.031031
+        },
+        {
+          "removed": 897,
+          "n_components": 210,
+          "modularity": 0.031031
+        },
+        {
+          "removed": 898,
+          "n_components": 210,
+          "modularity": 0.031031
+        },
+        {
+          "removed": 899,
+          "n_components": 210,
+          "modularity": 0.031031
+        },
+        {
+          "removed": 900,
+          "n_components": 211,
+          "modularity": 0.028806
+        },
+        {
+          "removed": 901,
+          "n_components": 212,
+          "modularity": 0.027746
+        },
+        {
+          "removed": 902,
+          "n_components": 213,
+          "modularity": 0.0267
+        },
+        {
+          "removed": 903,
+          "n_components": 214,
+          "modularity": 0.025645
+        },
+        {
+          "removed": 904,
+          "n_components": 215,
+          "modularity": 0.024585
+        },
+        {
+          "removed": 905,
+          "n_components": 215,
+          "modularity": 0.024585
+        },
+        {
+          "removed": 906,
+          "n_components": 215,
+          "modularity": 0.024585
+        },
+        {
+          "removed": 907,
+          "n_components": 215,
+          "modularity": 0.024585
+        },
+        {
+          "removed": 908,
+          "n_components": 216,
+          "modularity": 0.022718
+        },
+        {
+          "removed": 909,
+          "n_components": 216,
+          "modularity": 0.022718
+        },
+        {
+          "removed": 910,
+          "n_components": 217,
+          "modularity": 0.020648
+        },
+        {
+          "removed": 911,
+          "n_components": 218,
+          "modularity": 0.019611
+        },
+        {
+          "removed": 912,
+          "n_components": 218,
+          "modularity": 0.019611
+        },
+        {
+          "removed": 913,
+          "n_components": 218,
+          "modularity": 0.019611
+        },
+        {
+          "removed": 914,
+          "n_components": 219,
+          "modularity": 0.018157
+        },
+        {
+          "removed": 915,
+          "n_components": 220,
+          "modularity": 0.017128
+        },
+        {
+          "removed": 916,
+          "n_components": 221,
+          "modularity": 0.01607
+        },
+        {
+          "removed": 917,
+          "n_components": 221,
+          "modularity": 0.01607
+        },
+        {
+          "removed": 918,
+          "n_components": 222,
+          "modularity": 0.015101
+        },
+        {
+          "removed": 919,
+          "n_components": 223,
+          "modularity": 0.014081
+        },
+        {
+          "removed": 920,
+          "n_components": 223,
+          "modularity": 0.014081
+        },
+        {
+          "removed": 921,
+          "n_components": 224,
+          "modularity": 0.012021
+        },
+        {
+          "removed": 922,
+          "n_components": 224,
+          "modularity": 0.012021
+        },
+        {
+          "removed": 923,
+          "n_components": 225,
+          "modularity": 0.009907
+        },
+        {
+          "removed": 924,
+          "n_components": 226,
+          "modularity": 0.008851
+        },
+        {
+          "removed": 925,
+          "n_components": 227,
+          "modularity": 0.007791
+        },
+        {
+          "removed": 926,
+          "n_components": 228,
+          "modularity": 0.007306
+        },
+        {
+          "removed": 927,
+          "n_components": 229,
+          "modularity": 0.006246
+        },
+        {
+          "removed": 928,
+          "n_components": 230,
+          "modularity": 0.005197
+        },
+        {
+          "removed": 929,
+          "n_components": 231,
+          "modularity": 0.004137
+        },
+        {
+          "removed": 930,
+          "n_components": 232,
+          "modularity": 0.003117
+        },
+        {
+          "removed": 931,
+          "n_components": 233,
+          "modularity": 0.002062
+        },
+        {
+          "removed": 932,
+          "n_components": 234,
+          "modularity": 0.001004
+        },
+        {
+          "removed": 933,
+          "n_components": 235,
+          "modularity": -3.7e-05
+        },
+        {
+          "removed": 934,
+          "n_components": 236,
+          "modularity": -0.001077
+        },
+        {
+          "removed": 935,
+          "n_components": 236,
+          "modularity": -0.001077
+        },
+        {
+          "removed": 936,
+          "n_components": 237,
+          "modularity": -0.00318
+        },
+        {
+          "removed": 937,
+          "n_components": 238,
+          "modularity": -0.004232
+        },
+        {
+          "removed": 938,
+          "n_components": 239,
+          "modularity": -0.005292
+        },
+        {
+          "removed": 939,
+          "n_components": 240,
+          "modularity": -0.006351
+        },
+        {
+          "removed": 940,
+          "n_components": 241,
+          "modularity": -0.007408
+        },
+        {
+          "removed": 941,
+          "n_components": 242,
+          "modularity": -0.008468
+        },
+        {
+          "removed": 942,
+          "n_components": 243,
+          "modularity": -0.009528
+        },
+        {
+          "removed": 943,
+          "n_components": 244,
+          "modularity": -0.010588
+        }
+      ],
+      "composition": [
+        {
+          "community": 0,
+          "size": 38,
+          "n_owners": 23,
+          "dominant_owner": "LiveRamp Holdings, Inc.",
+          "dominant_share": 0.08,
+          "other_owners": "Monet Engine Inc.; Online Media Solutions Ltd. dba Brightcom; IPONWEB GmbH",
+          "example_domains": "criteo.com; adsrvr.org; criteo.net; adnxs.com"
+        },
+        {
+          "community": 1,
+          "size": 18,
+          "n_owners": 7,
+          "dominant_owner": "Alibaba Group",
+          "dominant_share": 0.44,
+          "other_owners": "Spotify AB; Reddit Inc.; Snap Inc.",
+          "example_domains": "redditstatic.com; reddit.com; alicdn.com; aliyuncs.com"
+        },
+        {
+          "community": 2,
+          "size": 17,
+          "n_owners": 5,
+          "dominant_owner": "Google LLC",
+          "dominant_share": 0.47,
+          "other_owners": "Facebook, Inc.; Microsoft Corporation; Cloudflare, Inc.",
+          "example_domains": "googletagmanager.com; google.com; gstatic.com; google-analytics.com"
+        },
+        {
+          "community": 3,
+          "size": 14,
+          "n_owners": 4,
+          "dominant_owner": "HubSpot, Inc.",
+          "dominant_share": 0.57,
+          "other_owners": "Twitter, Inc.; Microsoft Corporation; LY-Corporation",
+          "example_domains": "licdn.com; twitter.com; bing.net; ads-twitter.com"
+        },
+        {
+          "community": 4,
+          "size": 11,
+          "n_owners": 1,
+          "dominant_owner": "Microsoft Corporation",
+          "dominant_share": 1.0,
+          "other_owners": "",
+          "example_domains": "microsoft.com; live.com; microsoftonline.com; msftauth.net"
+        }
+      ]
+    },
+    "manual_owner_list": {
+      "perimeter": {
+        "n_domains": 240,
+        "n_owners": 75,
+        "n_edges": 925,
+        "criterion": "manual owner list"
+      },
+      "girvan_newman": {
+        "method": "girvan_newman",
+        "n_communities": 49,
+        "community_sizes": [
+          39,
+          18,
+          16,
+          14,
+          12,
+          8,
+          8,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "modularity": 0.5841,
+        "ari": 0.234,
+        "nmi": 0.7812,
+        "baseline_random": {
+          "n_draws": 1000,
+          "ari_mean": 0.0009,
+          "ari_std": 0.0092,
+          "ari_p95": 0.0184,
+          "ari_max": 0.0558,
+          "nmi_mean": 0.5669,
+          "nmi_std": 0.0071,
+          "n_draws_ge_observed": 0,
+          "p_value_empirical": 0.001
+        },
+        "nmi_reference_points": {
+          "identique_aux_proprietaires": 1.0,
+          "une_seule_communaute": 0.0,
+          "tous_singletons": 0.8393
+        },
+        "edges_removed_at_cut": 86,
+        "runtime_s": 24.9
+      },
+      "louvain": {
+        "method": "louvain",
+        "n_communities": 46,
+        "community_sizes": [
+          39,
+          20,
+          16,
+          12,
+          12,
+          10,
+          8,
+          8,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "modularity": 0.5925,
+        "ari": 0.2369,
+        "nmi": 0.7842,
+        "baseline_random": {
+          "n_draws": 1000,
+          "ari_mean": 0.001,
+          "ari_std": 0.009,
+          "ari_p95": 0.017,
+          "ari_max": 0.0454,
+          "nmi_mean": 0.5591,
+          "nmi_std": 0.0072,
+          "n_draws_ge_observed": 0,
+          "p_value_empirical": 0.001
+        },
+        "nmi_reference_points": {
+          "identique_aux_proprietaires": 1.0,
+          "une_seule_communaute": 0.0,
+          "tous_singletons": 0.8393
+        }
+      }
+    }
+  },
+  "headline": {
+    "girvan_newman": 0.2569,
+    "louvain": 0.2496
+  }
+}

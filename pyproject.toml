@@ -13,6 +13,13 @@ dependencies = [
     "tldextract>=5.4",
     "networkx>=3.4",
     "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "dnspython>=2.6",
+    "torch>=2.2",                 # GCN de L03-3, CPU suffit
+    # gensim (Word2Vec de node2vec) ne compile pas contre numpy 2 : les
+    # embeddings viennent d'une SVD de la co-occurrence PPMI des marches.
+    # Décommenter si une version compatible sort.
+    # "gensim>=4.4",
     "scipy>=1.14",
     "numpy>=2.0",
     "pandas>=2.2",
