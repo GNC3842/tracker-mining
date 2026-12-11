@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from tm.features.node2vec import embed, to_adj, transition_weights
+from tm.features.node2vec import to_adj, transition_weights
 
 # Exemple des slides : la marche vient de t et se trouve en v.
 #   t - v, v - x1, v - x2, v - x3, et t - x1 (x1 est voisin de t).
@@ -50,16 +50,6 @@ def test_transition_weights_premier_pas_sans_biais():
 def test_to_adj_ignore_la_diagonale():
   M = sp.csr_matrix(np.array([[1.0, 2.0], [2.0, 0.0]]))
   assert to_adj(M, ["a", "b"]) == {"a": {"b": 2.0}, "b": {"a": 2.0}}
-
-
-def test_embed_forme_et_reproductibilite():
-  M = sp.csr_matrix(np.array([[0, 1, 1, 0], [1, 0, 1, 0],
-                              [1, 1, 0, 1], [0, 0, 1, 0]], dtype=float))
-  nodes = list("abcd")
-  e1, _ = embed(M, nodes, dim=3, n_walks=4, length=6, seed=7)
-  e2, _ = embed(M, nodes, dim=3, n_walks=4, length=6, seed=7)
-  assert e1.shape == (4, 3)
-  assert np.allclose(e1, e2)                 # même graine, mêmes embeddings
 
 
 # --- skip-gram avec negative sampling -------------------------------------

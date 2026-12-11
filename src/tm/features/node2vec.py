@@ -116,24 +116,6 @@ def ppmi_cooccurrence(walks, nodes, window=5):
   return sp.csr_matrix((pmi, (C.row, C.col)), shape=(n, n))
 
 
-def embed(M, nodes, dim=64, n_walks=10, length=40, p=1.0, q=0.5, window=5, seed=42):
-  """(embeddings de forme (len(nodes), dim), nodes). Voir le repli en docstring."""
-  from scipy.sparse.linalg import svds
-
-  adj = to_adj(M, nodes)
-  walks = generate_walks(adj, n_walks, length, p, q, seed)
-  P = ppmi_cooccurrence(walks, nodes, window)
-  k = min(dim, min(P.shape) - 1)
-  if k < 1 or P.nnz == 0:
-    return np.zeros((len(nodes), dim)), nodes
-  u, s, _ = svds(P.astype(np.float64), k=k, random_state=seed)
-  order = np.argsort(-s)
-  emb = u[:, order] * np.sqrt(s[order])
-  if emb.shape[1] < dim:                       # complète si le rang est trop faible
-    emb = np.hstack([emb, np.zeros((emb.shape[0], dim - emb.shape[1]))])
-  return emb, nodes
-
-
 def skipgram_pairs(walks, nodes, window=5, max_pairs=8_000_000, seed=42):
   """Paires (centre, contexte) tirées des marches, fenêtre symétrique.
 
