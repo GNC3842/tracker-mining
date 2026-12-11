@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "eee84d258bc788f8f31f1bbe41c997201cd10a27-dirty",
+    "git_commit": "f21b14cb8deb6a131dceefd235f40bf7550d6658-dirty",
     "config": {
       "seed": 42,
       "paths": {
@@ -36,6 +36,7 @@
       "communities": {
         "resolution": 1.0,
         "n_random_baseline": 100,
+        "n_random_baseline_final": 1000,
         "min_owner_domains": 2,
         "exclude_owners": [
           "Amazon Technologies, Inc.",
@@ -59,7 +60,30 @@
         ],
         "n_bootstrap": 2000,
         "ci_level": 0.95,
-        "focus_domain": "criteo.com"
+        "focus_domain": "criteo.com",
+        "rank_gap_min_sites": 5
+      },
+      "rq2": {
+        "n_splits": 5,
+        "node2vec": {
+          "dim": 64,
+          "n_walks": 10,
+          "walk_length": 40,
+          "window": 5,
+          "p": 1.0,
+          "q": 0.5,
+          "negatives": 5,
+          "epochs": 3,
+          "batch": 8192,
+          "lr": 0.01,
+          "max_pairs": 8000000
+        },
+        "gcn": {
+          "hidden": 32,
+          "epochs": 200,
+          "lr": 0.01,
+          "force_linear_fallback": false
+        }
       },
       "rank": {
         "damping": 0.85,

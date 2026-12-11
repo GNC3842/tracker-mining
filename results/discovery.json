@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "b7b66cd4a6b42ac68954da97ffc0178ce53df48e",
+    "git_commit": "f21b14cb8deb6a131dceefd235f40bf7550d6658-dirty",
     "config": {
       "seed": 42,
       "paths": {
@@ -71,7 +71,12 @@
           "walk_length": 40,
           "window": 5,
           "p": 1.0,
-          "q": 0.5
+          "q": 0.5,
+          "negatives": 5,
+          "epochs": 3,
+          "batch": 8192,
+          "lr": 0.01,
+          "max_pairs": 8000000
         },
         "gcn": {
           "hidden": 32,
@@ -92,8 +97,8 @@
   "top": 30,
   "n_candidates": 452,
   "n_unknown_total": 1753,
-  "p_tracker_min": 0.8843,
-  "p_tracker_max": 0.9996,
+  "p_tracker_min": 0.9138,
+  "p_tracker_max": 0.999,
   "csv": "results/discovery_top30.csv",
   "annotation": "label_A et label_B à remplir À LA MAIN (1 = traceur, 0 = non), puis python -m tm.discover.evaluate"
 }

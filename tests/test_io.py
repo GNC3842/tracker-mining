@@ -28,3 +28,34 @@ def test_git_commit_hors_depot(tmp_path, monkeypatch):
   """Sans dépôt git, pas de plantage : "unknown"."""
   monkeypatch.setattr("tm.io.REPO_ROOT", tmp_path)
   assert git_commit() == "unknown"
+
+
+def _init_repo(tmp_path):
+  """Petit dépôt git jetable, avec du code et un résultat déjà commités."""
+  import subprocess
+  (tmp_path / "src").mkdir()
+  (tmp_path / "results").mkdir()
+  (tmp_path / "src" / "a.py").write_text("x = 1\n")
+  (tmp_path / "results" / "r.json").write_text("{}\n")
+  run = lambda *c: subprocess.run(["git", "-C", str(tmp_path), *c], capture_output=True)
+  run("init", "-q")
+  run("config", "user.email", "t@t")
+  run("config", "user.name", "t")
+  run("add", "-A")
+  run("commit", "-qm", "init")
+  return run
+
+
+def test_git_commit_ignore_les_resultats_reecrits(tmp_path, monkeypatch):
+  """Réécrire results/ ne rend PAS un résultat "dirty" : sinon la première
+  étape du pipeline salirait toutes les suivantes."""
+  _init_repo(tmp_path)
+  monkeypatch.setattr("tm.io.REPO_ROOT", tmp_path)
+  propre = git_commit(code_paths=("src",))
+  assert not propre.endswith("-dirty")
+
+  (tmp_path / "results" / "r.json").write_text('{"ari": 1}\n')
+  assert git_commit(code_paths=("src",)) == propre        # inchangé
+
+  (tmp_path / "src" / "a.py").write_text("x = 2\n")       # le code, lui, compte
+  assert git_commit(code_paths=("src",)) == propre + "-dirty"

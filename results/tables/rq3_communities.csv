@@ -1,6 +1,6 @@
 community,size,n_owners,dominant_owner,dominant_share,other_owners,example_domains
-0,38,23,"LiveRamp Holdings, Inc.",0.08,Monet Engine Inc.; Online Media Solutions Ltd. dba Brightcom; IPONWEB GmbH,criteo.com; adsrvr.org; criteo.net; adnxs.com
-1,18,7,Alibaba Group,0.44,Spotify AB; Reddit Inc.; Snap Inc.,redditstatic.com; reddit.com; alicdn.com; aliyuncs.com
-2,17,5,Google LLC,0.47,"Facebook, Inc.; Microsoft Corporation; Cloudflare, Inc.",googletagmanager.com; google.com; gstatic.com; google-analytics.com
+0,38,23,Monet Engine Inc.,0.08,"LiveRamp Holdings, Inc.; Online Media Solutions Ltd. dba Brightcom; Quantcast Corporation",criteo.com; adsrvr.org; criteo.net; adnxs.com
+1,18,7,Alibaba Group,0.44,Snap Inc.; Reddit Inc.; Spotify AB,redditstatic.com; reddit.com; alicdn.com; aliyuncs.com
+2,17,5,Google LLC,0.47,"Facebook, Inc.; ByteDance Ltd.; Cloudflare, Inc.",googletagmanager.com; google.com; gstatic.com; google-analytics.com
 3,14,4,"HubSpot, Inc.",0.57,"Twitter, Inc.; Microsoft Corporation; LY-Corporation",licdn.com; twitter.com; bing.net; ads-twitter.com
 4,11,1,Microsoft Corporation,1.0,,microsoft.com; live.com; microsoftonline.com; msftauth.net

@@ -55,20 +55,26 @@ def _git(*args):
   return r.stdout if r.returncode == 0 else None
 
 
-def git_commit():
-  """Commit qui a produit un résultat, suffixé "-dirty" si du code suivi par git
-  a été modifié depuis.
+# Chemins dont une modification rend un résultat irreproductible. results/ en est
+# EXCLU : le pipeline y réécrit ses propres sorties, et la première étape rendrait
+# "dirty" toutes les suivantes. Les fichiers non suivis par git ne comptent pas non
+# plus, pour la même raison.
+CODE_PATHS = ("src", "tests", "config.yaml", "Makefile", "pyproject.toml")
 
-  Les fichiers NON suivis ne comptent pas : écrire un résultat crée justement un
-  fichier non suivi, et un résultat ne doit pas se déclarer "dirty" à cause de
-  lui-même. Seule une modification de code déjà commité rend le chiffre
-  irreproductible, et c'est elle que ce suffixe signale.
+
+def git_commit(code_paths=CODE_PATHS):
+  """Commit qui a produit un résultat, suffixé "-dirty" si le CODE a changé depuis.
+
+  Le suffixe répond à une seule question : les chiffres de ce fichier
+  sortent-ils du code de ce commit, ou d'un code modifié qu'on ne retrouvera
+  pas ? Réécrire un JSON de résultats ne change pas la réponse, d'où
+  l'exclusion de results/.
   "unknown" hors dépôt git (archive téléchargée, git absent).
   """
   head = _git("rev-parse", "HEAD")
   if head is None:
     return "unknown"
-  clean = _git("diff-index", "--quiet", "HEAD", "--") is not None
+  clean = _git("diff-index", "--quiet", "HEAD", "--", *code_paths) is not None
   return head.strip() + ("" if clean else "-dirty")
 
 

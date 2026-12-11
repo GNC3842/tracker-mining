@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "f69032b633e226b5057d7184ef0d43cb6dc5f2b3-dirty",
+    "git_commit": "f21b14cb8deb6a131dceefd235f40bf7550d6658-dirty",
     "config": {
       "seed": 42,
       "paths": {
@@ -270,7 +270,7 @@
           0.6985
         ]
       },
-      "runtime_s": 0.2
+      "runtime_s": 0.5
     },
     "node2vec_svd_ppmi": {
       "model": "node2vec_svd_ppmi",
@@ -332,7 +332,7 @@
           0.6893
         ]
       },
-      "runtime_s": 0.2
+      "runtime_s": 0.4
     },
     "gcn": {
       "model": "gcn",
@@ -394,7 +394,7 @@
           0.6985
         ]
       },
-      "runtime_s": 18.1
+      "runtime_s": 14.2
     },
     "baseline_all_positive": {
       "model": "baseline_all_positive",
@@ -506,7 +506,7 @@
     }
   },
   "notes": [
-    "node2vec : 71960 marches alpha_pq en 855s, partagées par les deux variantes",
+    "node2vec : 71960 marches alpha_pq en 691s, partagées par les deux variantes",
     "node2vec_sgns : skip-gram + negative sampling (PyTorch), méthode du cours",
     "node2vec_svd_ppmi : SVD de la co-occurrence PPMI, variante (Levy & Goldberg 2014) ; gensim ne compile pas contre numpy 2",
     "gcn : PyTorch CPU, 2 couches"
