@@ -3,12 +3,17 @@
 Sorties : interim/ranks.parquet (un score par domaine) et results/rank_summary.json
 (convergence, top 20, corrélations de Spearman).
 
-Deux PageRank sont calculés :
-- "uniforme" (formule du cours, téléportation 1/N) : un nœud qui n'a qu'une
-  arête sortante transmet toute sa masse, que l'arête vienne de 1 site ou de
-  1 000 (voir tests/test_rank_run.py) ;
-- "ancré sur les sites" (mesure principale) : téléportation proportionnelle à
+Trois PageRank sont calculés, du plus fidèle au cours au plus adapté :
+- "cours, non pondéré" : graphe binaire (A > 0), d = 0,85, téléportation 1/N,
+  nœud pendant redistribué sur 1/N. C'est exactement la formule de L03-1 ;
+- "pondéré" : même téléportation, mais A[u, v] = nombre de sites. Un nœud qui
+  n'a qu'une arête sortante transmet toute sa masse, que l'arête vienne de 1
+  site ou de 1 000, d'où l'écart avec la version binaire ;
+- "pondéré ancré" (mesure principale) : téléportation proportionnelle à
   fp_loads, c.-à-d. aux tiers chargés directement par les sites.
+
+Les trois sont publiés côte à côte : la version pondérée et la version ancrée
+sont des ADAPTATIONS, et le rapport doit pouvoir les comparer à la formule nue.
 
 Question du projet : PageRank apporte-t-il plus que le simple comptage de sites ?
 -> corrélation de Spearman entre PageRank et prévalence.
@@ -26,7 +31,7 @@ from tm.config import ensure_dir, load_config, repo_path
 from tm.graph.io import load_graph
 from tm.io import write_result
 from tm.rank.hits import hits
-from tm.rank.pagerank import pagerank
+from tm.rank.pagerank import binarize, pagerank
 
 
 def rho(x, y):
@@ -56,16 +61,20 @@ def main(argv=None):
 
   A, doms = load_graph(interim, "g_inc")
   nodes = pq.read_table(interim / "nodes.parquet").to_pandas()
-  pr_u = pagerank(A, d=rc["damping"], tol=rc["tol"], max_iter=rc["max_iter"])
+  kw = dict(d=rc["damping"], tol=rc["tol"], max_iter=rc["max_iter"])
+  # Trois variantes, de la plus proche du cours à la plus adaptée au problème.
+  pr_c = pagerank(binarize(A), **kw)                  # cours : graphe binaire, téléportation 1/N
+  pr_w = pagerank(A, **kw)                            # pondéré par le nombre de sites
   v = site_teleport(nodes["fp_loads"].values)
-  pr_s = pagerank(A, d=rc["damping"], tol=rc["tol"], max_iter=rc["max_iter"], personalization=v)
+  pr_s = pagerank(A, **kw, personalization=v)         # pondéré + ancré sur les sites
   hub, auth = hits(A, tol=rc["tol"], max_iter=rc["max_iter"])
 
   in_w = np.asarray(A.sum(axis=0)).ravel()
   out_w = np.asarray(A.sum(axis=1)).ravel()
   in_deg = np.diff(A.tocsc().indptr)
   out_deg = np.diff(A.indptr)
-  df = nodes.assign(pagerank_site=pr_s.scores, pagerank_uniform=pr_u.scores,
+  df = nodes.assign(pagerank_course=pr_c.scores, pagerank_weighted=pr_w.scores,
+                    pagerank_weighted_site=pr_s.scores,
                     hub=hub.scores, authority=auth.scores,
                     in_w=in_w, out_w=out_w, in_deg=in_deg, out_deg=out_deg)
   pq.write_table(pa.Table.from_pandas(df, preserve_index=False), interim / "ranks.parquet")
@@ -78,24 +87,34 @@ def main(argv=None):
 
   summary = {
     "n_nodes": len(df), "n_nodes_with_tp_edge": len(linked),
-    "pagerank_site": {"iterations": pr_s.n_iter, "converged": pr_s.converged,
-                      "teleport": "fp_loads" if v is not None else "uniform"},
-    "pagerank_uniform": {"iterations": pr_u.n_iter, "converged": pr_u.converged},
+    "pagerank_course": {"iterations": pr_c.n_iter, "converged": pr_c.converged,
+                        "graph": "binary (A > 0)", "teleport": "uniform 1/N",
+                        "damping": rc["damping"]},
+    "pagerank_weighted": {"iterations": pr_w.n_iter, "converged": pr_w.converged,
+                          "graph": "weighted by number of sites", "teleport": "uniform 1/N"},
+    "pagerank_weighted_site": {"iterations": pr_s.n_iter, "converged": pr_s.converged,
+                               "graph": "weighted by number of sites",
+                               "teleport": "fp_loads" if v is not None else "uniform"},
     "hits": {"iterations": hub.n_iter, "converged": hub.converged},
     "spearman": {
-      "pagerank_site_vs_prevalence": rho(linked.pagerank_site.values, linked.n_sites.values),
-      "pagerank_uniform_vs_prevalence": rho(linked.pagerank_uniform.values, linked.n_sites.values),
+      "pagerank_course_vs_prevalence": rho(linked.pagerank_course.values, linked.n_sites.values),
+      "pagerank_weighted_vs_prevalence": rho(linked.pagerank_weighted.values, linked.n_sites.values),
+      "pagerank_weighted_site_vs_prevalence": rho(linked.pagerank_weighted_site.values, linked.n_sites.values),
       "authority_vs_in_weight": rho(linked.authority.values, linked.in_w.values),
       "hub_vs_out_weight": rho(linked.hub.values, linked.out_w.values),
     },
-    "top_pagerank_site": top("pagerank_site"), "top_pagerank_uniform": top("pagerank_uniform"),
+    "top_pagerank_course": top("pagerank_course"),
+    "top_pagerank_weighted": top("pagerank_weighted"),
+    "top_pagerank_weighted_site": top("pagerank_weighted_site"),
     "top_authority": top("authority"), "top_hub": top("hub"),
   }
   write_result(repo_path(a.results or cfg["paths"]["results"]) / "rank_summary.json", summary, cfg)
-  print(f"PageRank sites : {pr_s.n_iter} it. · uniforme : {pr_u.n_iter} it. · HITS : {hub.n_iter} it.")
+  print(f"PageRank cours : {pr_c.n_iter} it. · pondéré : {pr_w.n_iter} it. · "
+        f"pondéré ancré : {pr_s.n_iter} it. · HITS : {hub.n_iter} it.")
   print("Spearman :", summary["spearman"])
-  print(linked.nlargest(min(10, len(linked)), "pagerank_site")
-        [["domain", "pagerank_site", "authority", "hub", "n_sites"]].to_string(index=False))
+  print(linked.nlargest(min(10, len(linked)), "pagerank_weighted_site")
+        [["domain", "pagerank_weighted_site", "pagerank_course", "authority", "hub",
+          "n_sites"]].to_string(index=False))
 
 
 if __name__ == "__main__":

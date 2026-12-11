@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from tm.rank.pagerank import pagerank
+from tm.rank.pagerank import binarize, pagerank
 
 
 def random_graph(n=1000, p=0.005, seed=0, dangling_frac=0.2):
@@ -89,3 +89,39 @@ def test_invalid_inputs():
         pagerank(sp.csr_matrix((2, 2)), d=-0.1)
     # d = 1.0 est désormais accepté : c'est le cas de l'exemple du cours
     # (voir tests/test_prestige.py), avec la réserve notée dans pagerank().
+
+
+def test_pagerank_exemple_des_slides_d_egal_1():
+    """Exemple L03-1 : A->B, A->C, B->C, C->A, sans amortissement.
+
+    r_A = r_C (seul C pointe vers A, et C n'a qu'un lien sortant)
+    r_B = r_A / 2 (A partage sa masse entre B et C)
+    r_C = r_A / 2 + r_B = r_A
+    Somme = 2,5 * r_A = 1  ->  (0,4 ; 0,2 ; 0,4)
+    """
+    A = sp.csr_matrix((np.ones(4), ([0, 0, 1, 2], [1, 2, 2, 0])), shape=(3, 3))
+    r = pagerank(A, d=1.0, tol=1e-14, max_iter=10_000)
+    assert r.converged
+    assert r.scores == pytest.approx([0.4, 0.2, 0.4], abs=1e-9)
+
+
+def test_pagerank_d_1_sans_convergence_respecte_max_iter():
+    """Cycle 0->1->2->0 parti de (1, 0, 0) : à d = 1 la chaîne est périodique
+    de période 3, la masse tourne indéfiniment sans atteindre de point fixe.
+    On doit s'arrêter à max_iter avec converged=False, pas boucler."""
+    A = sp.csr_matrix((np.ones(3), ([0, 1, 2], [1, 2, 0])), shape=(3, 3))
+    r = pagerank(A, d=1.0, tol=1e-14, max_iter=50, personalization=np.array([1.0, 0.0, 0.0]))
+    assert r.n_iter == 50 and r.converged is False
+    # Départ uniforme : c'est DÉJÀ le point fixe, convergence au premier pas.
+    assert pagerank(A, d=1.0, tol=1e-14, max_iter=50).converged is True
+
+
+def test_binarize_ignore_les_poids():
+    """Le PageRank du cours ne voit pas les poids : A[u,v] = 3 et 1 donnent
+    la même part 1/2 à chaque voisin."""
+    A = sp.csr_matrix(np.array([[0.0, 3.0, 1.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]))
+    assert sorted(binarize(A).data) == [1.0, 1.0]
+    w = pagerank(A, d=0.85)
+    c = pagerank(binarize(A), d=0.85)
+    assert w.scores[1] > w.scores[2]          # pondéré : B reçoit 3 fois plus
+    assert c.scores[1] == pytest.approx(c.scores[2])   # cours : à égalité

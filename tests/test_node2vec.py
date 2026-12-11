@@ -60,3 +60,46 @@ def test_embed_forme_et_reproductibilite():
   e2, _ = embed(M, nodes, dim=3, n_walks=4, length=6, seed=7)
   assert e1.shape == (4, 3)
   assert np.allclose(e1, e2)                 # même graine, mêmes embeddings
+
+
+# --- skip-gram avec negative sampling -------------------------------------
+def test_skipgram_pairs_fenetre_symetrique():
+  """Marche a-b-c-d, fenêtre 1 : chaque nœud voit ses voisins immédiats.
+  Paires attendues : (a,b) (b,a) (b,c) (c,b) (c,d) (d,c), soit 6."""
+  from tm.features.node2vec import skipgram_pairs
+  c, x = skipgram_pairs([["a", "b", "c", "d"]], list("abcd"), window=1)
+  assert sorted(zip(c.tolist(), x.tolist())) == [(0, 1), (1, 0), (1, 2),
+                                                 (2, 1), (2, 3), (3, 2)]
+
+
+def test_skipgram_pairs_sous_echantillonne():
+  from tm.features.node2vec import skipgram_pairs
+  c, _ = skipgram_pairs([list("abcd") * 10], list("abcd"), window=2, max_pairs=7, seed=1)
+  assert len(c) == 7
+
+
+def test_noise_distribution_exposant_075():
+  """Contextes : a x4, b x1. Poids 4^0.75 = 2,8284 et 1, somme 3,8284.
+  p(a) = 0,7387, p(b) = 0,2613."""
+  from tm.features.node2vec import noise_distribution
+  p = noise_distribution(np.array([0, 0, 0, 0, 1]), 2)
+  assert p[0] == pytest.approx(4 ** 0.75 / (4 ** 0.75 + 1), abs=1e-6)
+  assert p.sum() == pytest.approx(1.0)
+
+
+def test_embed_sgns_apprend_la_structure():
+  """Deux triangles reliés par un pont : après entraînement, deux nœuds du même
+  triangle doivent être plus proches (cosinus) que deux nœuds opposés."""
+  from tm.features.node2vec import embed_sgns, generate_walks, to_adj
+  M = sp.csr_matrix(np.array([
+    [0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0],
+    [0, 0, 1, 0, 1, 1], [0, 0, 0, 1, 0, 1], [0, 0, 0, 1, 1, 0]], dtype=float))
+  nodes = list("abcdef")
+  walks = generate_walks(to_adj(M, nodes), n_walks=40, length=20, p=1.0, q=0.5, seed=42)
+  E = embed_sgns(walks, nodes, dim=8, window=3, negatives=3, epochs=6, batch=256, seed=42)
+
+  def cos(i, j):
+    return float(E[i] @ E[j] / (np.linalg.norm(E[i]) * np.linalg.norm(E[j]) + 1e-12))
+
+  assert E.shape == (6, 8)
+  assert cos(0, 1) > cos(0, 4)        # a-b (même triangle) plus proche que a-e

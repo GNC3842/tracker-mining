@@ -26,6 +26,17 @@ class RankResult:
   converged: bool
 
 
+def binarize(A):
+  """A > 0 -> 1. Le PageRank du cours est défini sur un graphe NON pondéré :
+  chaque lien sortant reçoit la même part 1/do(B), que l'arête vienne d'un site
+  ou de mille. La version pondérée du projet est une adaptation, pas la formule
+  du cours, et les deux doivent apparaître côte à côte dans le rapport."""
+  B = sp.csr_matrix(A, dtype=np.float64).copy()
+  B.data = np.ones_like(B.data)
+  B.eliminate_zeros()
+  return B
+
+
 def transition_matrix(A):
   """P stochastique en lignes (lignes nulles pour les pendants) + masque des pendants."""
   A = sp.csr_matrix(A, dtype=np.float64)

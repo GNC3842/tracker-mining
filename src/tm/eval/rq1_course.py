@@ -25,11 +25,22 @@ from tm.graph.io import load_graph
 from tm.io import write_result
 from tm.rank.prestige import betweenness, degree_prestige, proximity_prestige
 
-MEASURES = ["pagerank_uniform", "pagerank_site", "authority", "hub",
-            "degree_prestige", "proximity_prestige", "betweenness"]
+MEASURES = ["pagerank_course", "pagerank_weighted", "pagerank_weighted_site",
+            "authority", "hub", "degree_prestige", "proximity_prestige", "betweenness"]
+
+# Libellés publiés. "uniforme" ne doit JAMAIS désigner la version pondérée :
+# le PageRank du cours est celui du graphe binaire.
+MEASURE_LABELS = {
+  "pagerank_course": "PageRank (course, unweighted)",
+  "pagerank_weighted": "PageRank (weighted)",
+  "pagerank_weighted_site": "PageRank (weighted, site-anchored)",
+  "authority": "HITS authority", "hub": "HITS hub",
+  "degree_prestige": "Degree prestige", "proximity_prestige": "Proximity prestige",
+  "betweenness": "Betweenness",
+}
 
 
-def rank_gaps(df, a="pagerank_site", b="n_sites", top=15, min_sites=1):
+def rank_gaps(df, a="pagerank_weighted_site", b="n_sites", top=15, min_sites=1):
   """Domaines dont le rang change le plus entre deux mesures.
 
   Les rangs sont denses et décroissants (1 = meilleur). Un écart positif
@@ -109,27 +120,41 @@ def main(argv=None):
               for m in MEASURES}
 
   gaps = rank_gaps(linked, top=a.top, min_sites=cc["rank_gap_min_sites"])
-  top15 = linked.nlargest(a.top, "pagerank_site")[
-    ["domain", "pagerank_site", "authority", "hub", "betweenness", "n_sites", "label"]]
+  top15 = linked.nlargest(a.top, "pagerank_weighted_site")[
+    ["domain", "pagerank_weighted_site", "authority", "hub", "betweenness", "n_sites", "label"]]
 
   tables = ensure_dir(results / "tables")
   out_csv = top15.copy()
   out_csv.to_csv(tables / "rq1_top15.csv", index=False, float_format="%.6g")
   (tables / "rq1_top15.tex").write_text(
-    to_latex(out_csv.round({"pagerank_site": 4, "authority": 4, "hub": 4, "betweenness": 0}),
+    to_latex(out_csv.round({"pagerank_weighted_site": 4, "authority": 4, "hub": 4, "betweenness": 0}),
              "Top 15 third-party domains by site-anchored PageRank.", "tab:rq1_top15"),
     encoding="utf-8")
 
   out = {
     "n_nodes": int(len(df)), "n_nodes_with_tp_edge": int(len(linked)),
     "runtime_s": {"proximity_prestige": round(t_prox, 1), "betweenness": round(t_btw, 1)},
+    "measure_labels": MEASURE_LABELS,
+    "method_notes": {
+      "pagerank_course": "graphe binaire A > 0, d = 0,85, téléportation 1/N, "
+                         "noeud pendant redistribué sur 1/N : formule de L03-1",
+      "pagerank_weighted": "mêmes réglages, A[u,v] = nombre de sites (adaptation)",
+      "pagerank_weighted_site": "pondéré + téléportation proportionnelle à fp_loads",
+      "betweenness": "ORIENTÉE, sur G_inc non pondéré, comptage BRUT des paires "
+                     "(normalized=False) : pas de division par (n-1)(n-2)",
+      "proximity_prestige": "(|I_i| / (n-1)) / distance moyenne de I_i à i, I_i = "
+                            "noeuds qui atteignent i",
+      "degree_prestige": "indegre(i) / (n - 1)",
+      "hits": "a = A^T h, h = A a, normalisation L2 par iteration, arret en norme L1 ; "
+              "appliqué au graphe entier, SANS root set ni base set",
+    },
     "spearman_vs_prevalence": spearman,
     "rank_gap_min_sites": cc["rank_gap_min_sites"],
     "top_rank_gains_pagerank_vs_prevalence": gaps[
-      ["domain", "rank_a", "rank_b", "rank_gain", "rank_ratio", "n_sites", "pagerank_site", "label"]
-    ].rename(columns={"rank_a": "rank_pagerank_site", "rank_b": "rank_prevalence"}
+      ["domain", "rank_a", "rank_b", "rank_gain", "rank_ratio", "n_sites", "pagerank_weighted_site", "label"]
+    ].rename(columns={"rank_a": "rank_pagerank_weighted_site", "rank_b": "rank_prevalence"}
              ).to_dict("records"),
-    "top15_by_pagerank_site": top15.to_dict("records"),
+    "top15_by_pagerank_weighted_site": top15.to_dict("records"),
     "tables": ["results/tables/rq1_top15.csv", "results/tables/rq1_top15.tex"],
   }
   write_result(results / "rq1_course.json", out, cfg)

@@ -1,4 +1,4 @@
-domain,pagerank_site,authority,hub,betweenness,n_sites,label
+domain,pagerank_weighted_site,authority,hub,betweenness,n_sites,label
 gstatic.com,0.0844999,0.012494,0.0199837,81431.5,1619,non_tracking
 google.com,0.0803198,0.182193,0.0259812,34939.9,1620,ambiguous
 googletagmanager.com,0.0530288,0.000286392,0.477449,344722,2320,tracking

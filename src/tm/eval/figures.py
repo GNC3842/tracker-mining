@@ -182,15 +182,15 @@ def fig_pagerank_vs_prevalence(ctx):
   fig, ax = plt.subplots(figsize=(6.5, 5))
   for lab in ["unknown", "uncategorized", "non_tracking", "ambiguous", "tracking"]:
     sel = linked[linked.label == lab]
-    ax.scatter(sel.n_sites, sel.pagerank_site, s=10, alpha=0.55,
+    ax.scatter(sel.n_sites, sel.pagerank_weighted_site, s=10, alpha=0.55,
                color=LABEL_COLORS[lab], label=lab, edgecolors="none")
   ax.set_xscale("log")
   ax.set_yscale("log")
-  top10 = list(linked.nlargest(10, "pagerank_site").domain)
-  _annotate(ax, linked, top10 + ["criteo.com"], "n_sites", "pagerank_site")
+  top10 = list(linked.nlargest(10, "pagerank_weighted_site").domain)
+  _annotate(ax, linked, top10 + ["criteo.com"], "n_sites", "pagerank_weighted_site")
   ax.set_xlabel("Prevalence: number of sites (log)")
   ax.set_ylabel("Site-anchored PageRank (log)")
-  rho = ctx["rq1"]["spearman_vs_prevalence"]["pagerank_site"]["rho"]
+  rho = ctx["rq1"]["spearman_vs_prevalence"]["pagerank_weighted_site"]["rho"]
   ax.set_title(f"PageRank vs prevalence (Spearman ρ = {rho:.3f})")
   ax.legend(fontsize=7.5, frameon=False, loc="upper left")
   ax.grid(alpha=0.2, which="both", lw=0.4)
@@ -201,9 +201,7 @@ def fig_pagerank_vs_prevalence(ctx):
 def fig_rq1_spearman(ctx):
   """ρ de chaque mesure contre la prévalence, avec son IC bootstrap."""
   sp = ctx["rq1"]["spearman_vs_prevalence"]
-  names = {"pagerank_site": "PageRank (site-anchored)", "pagerank_uniform": "PageRank (uniform)",
-           "degree_prestige": "Degree prestige", "proximity_prestige": "Proximity prestige",
-           "authority": "HITS authority", "hub": "HITS hub", "betweenness": "Betweenness"}
+  names = ctx["rq1"]["measure_labels"]
   items = sorted(((names[k], sp[k]) for k in names if sp.get(k)),
                  key=lambda t: t[1]["rho"])
   y = np.arange(len(items))
@@ -256,7 +254,7 @@ def fig_inclusion_subgraph(ctx):
   from tm.graph.io import load_graph
   A, doms = load_graph(ctx["interim"], "g_inc")
   df = ctx["ranks_full"]
-  top = df.nlargest(30, "pagerank_site").reset_index(drop=True)
+  top = df.nlargest(30, "pagerank_weighted_site").reset_index(drop=True)
   idx = {d: i for i, d in enumerate(doms)}
   keep = [idx[d] for d in top.domain if d in idx]
   sub = A[keep][:, keep]
@@ -267,7 +265,7 @@ def fig_inclusion_subgraph(ctx):
   n = len(names)
   ang = {d: 2 * np.pi * i / n + np.pi / 2 for i, d in enumerate(names)}
   pos = {d: (np.cos(a), np.sin(a)) for d, a in ang.items()}
-  pr = dict(zip(top.domain, top.pagerank_site))
+  pr = dict(zip(top.domain, top.pagerank_weighted_site))
   lab = dict(zip(top.domain, top.label))
 
   fig, ax = plt.subplots(figsize=(8.5, 8.5))
@@ -403,7 +401,8 @@ def fig_communities_graph(ctx):
 
 
 # --- RQ2 -----------------------------------------------------------------
-MODEL_COLORS = {"logistic_regression": C_MAIN, "node2vec": C_ALT, "gcn": C_OK,
+MODEL_COLORS = {"logistic_regression": C_MAIN, "node2vec_sgns": C_ALT,
+                "node2vec_svd_ppmi": "#b07fd0", "gcn": C_OK,
                 "gcn_linear_fallback": C_OK, "baseline_all_positive": C_WARN,
                 "baseline_random": C_GREY}
 

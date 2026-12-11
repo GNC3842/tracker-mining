@@ -13,7 +13,8 @@ sans propriétaire forme son propre groupe.
 
 Trois modèles, plus deux baselines obligatoires :
   1. logistic_regression : les 46 features de src/tm/features/
-  2. node2vec            : embeddings des marches biaisées + régression logistique
+  2. node2vec_sgns       : marches alpha_pq + skip-gram negative sampling
+     node2vec_svd_ppmi   : mêmes marches, SVD de la PPMI (variante)
   3. gcn                 : 2 couches sur G_inc symétrisé ∪ G_co
   baseline_all_positive  : tout est un traceur (F1 = 0,815 à 68,8 % de positifs)
   baseline_random        : précision moyenne = prévalence = 0,688
@@ -39,7 +40,7 @@ from tm.config import ensure_dir, load_config
 from tm.eval.rq1_course import to_latex
 from tm.features import gcn as gcn_mod
 from tm.features.build import feature_columns
-from tm.features.node2vec import embed
+from tm.features.node2vec import embed_variants
 from tm.graph.io import load_graph
 from tm.io import write_result
 
@@ -172,29 +173,42 @@ def main(argv=None):
     Bm = sp.load_npz(interim / "b_site_domain.npz").tocsr()
     sites = pq.read_table(interim / "sites_index.parquet").column("origin").to_pylist()
     doms = list(df.domain)
-    n_s, n_d = Bm.shape
+    n_s = Bm.shape[0]
     big = sp.bmat([[None, Bm], [Bm.T, None]], format="csr").astype(np.float64)
-    nodes = [f"site::{s}" for s in sites] + list(
-      pq.read_table(interim / "nodes.parquet", columns=["domain"]).column("domain").to_pylist())
+    graph_doms = pq.read_table(interim / "nodes.parquet",
+                               columns=["domain"]).column("domain").to_pylist()
+    nodes = [f"site::{s}" for s in sites] + graph_doms
+    nc = rc["node2vec"]
     t0 = time.perf_counter()
-    emb, _ = embed(big, nodes, dim=rc["node2vec"]["dim"], n_walks=rc["node2vec"]["n_walks"],
-                   length=rc["node2vec"]["walk_length"], p=rc["node2vec"]["p"],
-                   q=rc["node2vec"]["q"], window=rc["node2vec"]["window"], seed=seed)
-    notes.append(f"node2vec : marches en {time.perf_counter() - t0:.0f}s ; "
-                 "embeddings par SVD de la co-occurrence PPMI (gensim ne compile pas "
-                 "contre numpy 2 dans cet environnement)")
-    dom_emb = emb[n_s:]
-    pos = {d: i for i, d in enumerate(nodes[n_s:])}
-    E = np.vstack([dom_emb[pos[d]] if d in pos else np.zeros(emb.shape[1]) for d in doms])
+    # Les marches sont générées UNE fois et partagées par les deux variantes :
+    # c'est la seule comparaison honnête, et elles coûtent une dizaine de minutes.
+    embs, walks = embed_variants(
+      big, nodes, dim=nc["dim"], n_walks=nc["n_walks"], length=nc["walk_length"],
+      p=nc["p"], q=nc["q"], window=nc["window"], seed=seed,
+      methods=("sgns", "svd_ppmi"), negatives=nc["negatives"], epochs=nc["epochs"],
+      batch=nc["batch"], lr=nc["lr"], max_pairs=nc["max_pairs"])
+    notes.append(f"node2vec : {len(walks)} marches alpha_pq en "
+                 f"{time.perf_counter() - t0:.0f}s, partagées par les deux variantes")
+    notes.append("node2vec_sgns : skip-gram + negative sampling (PyTorch), méthode du cours")
+    notes.append("node2vec_svd_ppmi : SVD de la co-occurrence PPMI, variante "
+                 "(Levy & Goldberg 2014) ; gensim ne compile pas contre numpy 2")
+    pos = {d: i for i, d in enumerate(graph_doms)}
 
-    def predict_n2v(tr, te):
-      m = make_pipeline(StandardScaler(),
-                        LogisticRegression(max_iter=2000, class_weight="balanced",
-                                           random_state=seed))
-      m.fit(E[tr], df.label.iloc[tr].eq("tracking").to_numpy().astype(int))
-      return m.predict_proba(E[te])[:, 1]
-    models["node2vec"] = run_cv("node2vec", predict_n2v, E, y, groups, idx,
-                                rc["n_splits"], seed)
+    for variant, emb in embs.items():
+      dom_emb = emb[n_s:]
+      E = np.vstack([dom_emb[pos[d]] if d in pos else np.zeros(emb.shape[1]) for d in doms])
+
+      def make_predict(E=E):
+        def predict(tr, te):
+          m = make_pipeline(StandardScaler(),
+                            LogisticRegression(max_iter=2000, class_weight="balanced",
+                                               random_state=seed))
+          m.fit(E[tr], df.label.iloc[tr].eq("tracking").to_numpy().astype(int))
+          return m.predict_proba(E[te])[:, 1]
+        return predict
+
+      name = f"node2vec_{variant}"
+      models[name] = run_cv(name, make_predict(), E, y, groups, idx, rc["n_splits"], seed)
 
   if "gcn" not in a.skip:
     A_inc, _ = load_graph(interim, "g_inc")

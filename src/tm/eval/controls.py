@@ -87,9 +87,10 @@ def rq1_robustness(ranks, min_sites, n_boot, seed, level):
   """
   sel = ranks[(ranks.n_sites >= min_sites) & ((ranks.in_deg + ranks.out_deg) > 0)]
   pairs = {
-    "pagerank_site_vs_prevalence": ("pagerank_site", "n_sites"),
-    "pagerank_uniform_vs_prevalence": ("pagerank_uniform", "n_sites"),
-    "pagerank_site_vs_teleport_fp_loads": ("pagerank_site", "fp_loads"),
+    "pagerank_weighted_site_vs_prevalence": ("pagerank_weighted_site", "n_sites"),
+    "pagerank_weighted_vs_prevalence": ("pagerank_weighted", "n_sites"),
+    "pagerank_course_vs_prevalence": ("pagerank_course", "n_sites"),
+    "pagerank_weighted_site_vs_teleport_fp_loads": ("pagerank_weighted_site", "fp_loads"),
     "authority_vs_in_weight": ("authority", "in_w"),
     "hub_vs_out_weight": ("hub", "out_w"),
   }
@@ -184,7 +185,8 @@ def main(argv=None):
         {k: v["share_unknown"] for k, v in out["a_unknown_coverage"].items()})
   for k, v in out["b_rq1_robustness"].items():
     print(f"b. {k} ({v['n_domains']} domaines)")
-    for name in ("pagerank_site_vs_prevalence", "pagerank_site_vs_teleport_fp_loads"):
+    for name in ("pagerank_weighted_site_vs_prevalence",
+                 "pagerank_weighted_site_vs_teleport_fp_loads"):
       ci = v[name]
       print(f"     {name:38s} ρ={ci['rho']} IC95=[{ci['ci_low']}, {ci['ci_high']}]")
   print("c. implicit_share :",

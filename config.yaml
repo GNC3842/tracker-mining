@@ -96,6 +96,11 @@ rq2:
     window: 5
     p: 1.0                         # pas de biais de retour
     q: 0.5                         # q < 1 : la marche s'éloigne, capte les communautés
+    negatives: 5                   # exemples négatifs par paire (valeur de Word2Vec)
+    epochs: 3
+    batch: 8192
+    lr: 0.01
+    max_pairs: 8000000             # au-delà, sous-échantillonnage : 30 M de paires ne tiennent pas en mémoire
   gcn:
     hidden: 32
     epochs: 200

@@ -10,13 +10,18 @@ non normalisé vers un voisin x est alpha_pq(t, x) * w(v, x) avec :
 p contrôle le retour immédiat, q l'exploration. q < 1 favorise l'éloignement,
 donc des embeddings qui capturent des communautés plutôt que des rôles.
 
-REPLI ASSUMÉ : le cours utilise Word2Vec skip-gram (gensim) sur les marches.
-gensim ne se compile pas contre numpy 2 dans cet environnement, donc les
-embeddings viennent d'une SVD tronquée de la matrice de co-occurrence des
-marches, pondérée en PPMI. Les marches, elles, sont bien celles de node2vec :
-c'est la partie du cours qui est testée. L'approximation est classique (une
-factorisation de PPMI approche l'objectif de skip-gram), mais ce n'est pas
-skip-gram, et le rapport doit le dire.
+Deux manières d'obtenir les embeddings à partir des MÊMES marches :
+
+- "sgns" (défaut, méthode du cours) : skip-gram avec negative sampling, écrit
+  en PyTorch parce que gensim ne se compile pas contre numpy 2 ici. C'est bien
+  l'objectif de Word2Vec, entraîné par descente de gradient.
+- "svd_ppmi" (variante) : SVD tronquée de la matrice de co-occurrence pondérée
+  en PPMI. Levy & Goldberg 2014, "Neural Word Embedding as Implicit Matrix
+  Factorization" (NeurIPS) montrent que skip-gram avec negative sampling
+  factorise implicitement une matrice PMI décalée ; la SVD de la PPMI en est
+  l'approximation déterministe et sans apprentissage.
+
+Les deux sont publiées côte à côte dans RQ2.
 """
 import numpy as np
 import scipy.sparse as sp
@@ -127,3 +132,114 @@ def embed(M, nodes, dim=64, n_walks=10, length=40, p=1.0, q=0.5, window=5, seed=
   if emb.shape[1] < dim:                       # complète si le rang est trop faible
     emb = np.hstack([emb, np.zeros((emb.shape[0], dim - emb.shape[1]))])
   return emb, nodes
+
+
+def skipgram_pairs(walks, nodes, window=5, max_pairs=8_000_000, seed=42):
+  """Paires (centre, contexte) tirées des marches, fenêtre symétrique.
+
+  Au-delà de max_pairs, on sous-échantillonne : 10 marches par nœud sur 7 196
+  nœuds produisent près de 30 millions de paires, ce qui ne tient pas en mémoire
+  sur une machine d'étudiant. Le tirage utilise la graine du projet.
+  """
+  idx = {n: i for i, n in enumerate(nodes)}
+  centers, contexts = [], []
+  for w in walks:
+    ids = [idx[n] for n in w if n in idx]
+    for i, c in enumerate(ids):
+      lo, hi = max(0, i - window), min(len(ids), i + window + 1)
+      for j in range(lo, hi):
+        if j != i:
+          centers.append(c)
+          contexts.append(ids[j])
+  centers = np.asarray(centers, dtype=np.int64)
+  contexts = np.asarray(contexts, dtype=np.int64)
+  if len(centers) > max_pairs:
+    rng = np.random.default_rng(seed)
+    keep = rng.choice(len(centers), max_pairs, replace=False)
+    centers, contexts = centers[keep], contexts[keep]
+  return centers, contexts
+
+
+def noise_distribution(contexts, n_nodes, power=0.75):
+  """Distribution de tirage des négatifs : fréquence^0.75, comme Word2Vec.
+
+  L'exposant 0.75 relève les nœuds rares : sans lui, les négatifs seraient
+  presque toujours les mêmes quelques nœuds très fréquents.
+  """
+  counts = np.bincount(contexts, minlength=n_nodes).astype(np.float64)
+  p = np.power(counts, power)
+  total = p.sum()
+  return p / total if total > 0 else np.full(n_nodes, 1.0 / n_nodes)
+
+
+def embed_sgns(walks, nodes, dim=64, window=5, negatives=5, epochs=1, batch=8192,
+               lr=0.01, seed=42, max_pairs=8_000_000):
+  """Skip-gram avec negative sampling (PyTorch CPU) sur des marches données.
+
+  Objectif maximisé, pour une paire (w, c) et N négatifs n_i :
+      log σ(u_c · v_w) + Σ_i log σ(-u_{n_i} · v_w)
+  v = embeddings d'entrée (ceux qu'on garde), u = embeddings de sortie.
+  """
+  import torch
+
+  torch.manual_seed(seed)
+  n = len(nodes)
+  centers, contexts = skipgram_pairs(walks, nodes, window, max_pairs, seed)
+  if len(centers) == 0:
+    return np.zeros((n, dim))
+  noise = torch.tensor(noise_distribution(contexts, n), dtype=torch.float32)
+
+  v_in = torch.nn.Embedding(n, dim)
+  v_out = torch.nn.Embedding(n, dim)
+  torch.nn.init.uniform_(v_in.weight, -0.5 / dim, 0.5 / dim)
+  torch.nn.init.zeros_(v_out.weight)
+  opt = torch.optim.Adam(list(v_in.parameters()) + list(v_out.parameters()), lr=lr)
+
+  c_t = torch.tensor(centers)
+  x_t = torch.tensor(contexts)
+  g = torch.Generator().manual_seed(seed)
+  for _ in range(epochs):
+    perm = torch.randperm(len(c_t), generator=g)
+    for s0 in range(0, len(perm), batch):
+      sel = perm[s0:s0 + batch]
+      w, c = c_t[sel], x_t[sel]
+      neg = torch.multinomial(noise, len(sel) * negatives, replacement=True,
+                              generator=g).view(len(sel), negatives)
+      vw = v_in(w)                                   # (B, dim)
+      pos = torch.nn.functional.logsigmoid((v_out(c) * vw).sum(1))
+      negs = torch.nn.functional.logsigmoid(-(v_out(neg) @ vw.unsqueeze(2)).squeeze(2))
+      loss = -(pos.mean() + negs.sum(1).mean())
+      opt.zero_grad()
+      loss.backward()
+      opt.step()
+  return v_in.weight.detach().numpy()
+
+
+def embed_variants(M, nodes, dim=64, n_walks=10, length=40, p=1.0, q=0.5, window=5,
+                   seed=42, methods=("sgns", "svd_ppmi"), **sgns_kw):
+  """Les marches sont générées UNE fois et partagées par toutes les variantes.
+
+  Générer 10 marches par nœud sur le graphe biparti coûte une dizaine de
+  minutes : les deux variantes doivent partir des mêmes marches, et c'est aussi
+  la seule façon de les comparer honnêtement.
+  """
+  from scipy.sparse.linalg import svds
+
+  adj = to_adj(M, nodes)
+  walks = generate_walks(adj, n_walks, length, p, q, seed)
+  out = {}
+  if "sgns" in methods:
+    out["sgns"] = embed_sgns(walks, nodes, dim=dim, window=window, seed=seed, **sgns_kw)
+  if "svd_ppmi" in methods:
+    P = ppmi_cooccurrence(walks, nodes, window)
+    k = min(dim, min(P.shape) - 1)
+    if k < 1 or P.nnz == 0:
+      out["svd_ppmi"] = np.zeros((len(nodes), dim))
+    else:
+      u, sv, _ = svds(P.astype(np.float64), k=k, random_state=seed)
+      order = np.argsort(-sv)
+      e = u[:, order] * np.sqrt(sv[order])
+      if e.shape[1] < dim:
+        e = np.hstack([e, np.zeros((e.shape[0], dim - e.shape[1]))])
+      out["svd_ppmi"] = e
+  return out, walks

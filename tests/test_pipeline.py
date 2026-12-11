@@ -51,14 +51,14 @@ def test_end_to_end(tmp_path, synth_records, bench_records):
     assert lab["adbench-vn-unknown.com"] == "unknown"
 
     ranks = pq.read_table(interim / "ranks.parquet").to_pandas().set_index("domain")
-    assert np.isclose(ranks.pagerank_site.sum(), 1.0) and np.isclose(ranks.pagerank_uniform.sum(), 1.0)
+    assert np.isclose(ranks.pagerank_weighted_site.sum(), 1.0) and np.isclose(ranks.pagerank_weighted.sum(), 1.0)
     # PageRank uniforme : doubleclick (collecteur pendant) devance GTM (aucun lien entrant tiers)
-    assert ranks.loc["doubleclick.net", "pagerank_uniform"] > ranks.loc["googletagmanager.com", "pagerank_uniform"]
+    assert ranks.loc["doubleclick.net", "pagerank_weighted"] > ranks.loc["googletagmanager.com", "pagerank_weighted"]
     # PageRank ancré : GTM, chargé directement par 3 sites, devance un tiers vu sur 1 seul site
-    assert ranks.loc["googletagmanager.com", "pagerank_site"] > ranks.loc["adbench-vn-unknown.com", "pagerank_site"]
+    assert ranks.loc["googletagmanager.com", "pagerank_weighted_site"] > ranks.loc["adbench-vn-unknown.com", "pagerank_weighted_site"]
     assert ranks.loc["googletagmanager.com", "hub"] == ranks.hub.max()
     # confiance implicite : doubleclick n'est jamais inclus directement
     assert ranks.loc["doubleclick.net", "implicit_share"] == 1.0
     assert ranks.loc["googletagmanager.com", "implicit_share"] == 0.0
     summ = json.load(open(results / "rank_summary.json"))
-    assert summ["pagerank_site"]["teleport"] == "fp_loads"
+    assert summ["pagerank_weighted_site"]["teleport"] == "fp_loads"

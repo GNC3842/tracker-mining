@@ -3,7 +3,6 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from tm.rank.pagerank import pagerank
 from tm.rank.prestige import (betweenness, betweenness_undirected, degree_prestige,
                               proximity_prestige)
 
@@ -14,21 +13,7 @@ def adj(n, edges):
   return sp.csr_matrix((np.ones(len(edges)), (r, c)), shape=(n, n))
 
 
-# Exemple des slides : A->B, A->C, B->C, C->A (indices A=0, B=1, C=2).
 SLIDE_EDGES = [(0, 1), (0, 2), (1, 2), (2, 0)]
-
-
-def test_pagerank_sans_amortissement_exemple_des_slides():
-  """d = 1 : le PageRank est le vecteur propre de la matrice de transition.
-
-  r_A = r_C (seul C pointe vers A, et C a un seul lien sortant)
-  r_B = r_A / 2 (A partage sa masse entre B et C)
-  r_C = r_A / 2 + r_B = r_A
-  Somme = 2,5 * r_A = 1  ->  (0,4 ; 0,2 ; 0,4)
-  """
-  r = pagerank(adj(3, SLIDE_EDGES), d=1.0, tol=1e-14, max_iter=10_000)
-  assert r.converged
-  assert r.scores == pytest.approx([0.4, 0.2, 0.4], abs=1e-9)
 
 
 def test_betweenness_etoile_a_6_feuilles():

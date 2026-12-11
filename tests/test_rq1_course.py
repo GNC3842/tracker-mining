@@ -8,7 +8,7 @@ from tm.eval.rq1_course import rank_gaps, to_latex
 DF = pd.DataFrame({
   "domain": ["a", "b", "c", "d"],
   "n_sites": [100, 50, 10, 2],
-  "pagerank_site": [0.20, 0.05, 0.50, 0.01],
+  "pagerank_weighted_site": [0.20, 0.05, 0.50, 0.01],
 })
 
 

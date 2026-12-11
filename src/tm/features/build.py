@@ -84,7 +84,8 @@ def graph_features(ranks, site_domain):
   depth = site_domain.groupby("domain").min_depth.median().rename("median_depth")
   parents = site_domain.groupby("domain").origin.nunique().rename("n_sites_seen")
   out = ranks.set_index("domain")[
-    ["n_sites", "fp_loads", "implicit_share", "pagerank_site", "pagerank_uniform",
+    ["n_sites", "fp_loads", "implicit_share", "pagerank_course", "pagerank_weighted",
+     "pagerank_weighted_site",
      "authority", "hub", "in_w", "out_w", "in_deg", "out_deg"]].copy()
   out = out.join(depth).join(parents)
   out["is_sink"] = (out.out_deg == 0).astype(float)      # collecteur pur

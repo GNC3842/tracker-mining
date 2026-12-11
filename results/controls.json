@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "eee84d258bc788f8f31f1bbe41c997201cd10a27-dirty",
+    "git_commit": "175933565a211da22c5c3911861bbac2228ab712-dirty",
     "config": {
       "seed": 42,
       "paths": {
@@ -36,6 +36,7 @@
       "communities": {
         "resolution": 1.0,
         "n_random_baseline": 100,
+        "n_random_baseline_final": 1000,
         "min_owner_domains": 2,
         "exclude_owners": [
           "Amazon Technologies, Inc.",
@@ -59,7 +60,25 @@
         ],
         "n_bootstrap": 2000,
         "ci_level": 0.95,
-        "focus_domain": "criteo.com"
+        "focus_domain": "criteo.com",
+        "rank_gap_min_sites": 5
+      },
+      "rq2": {
+        "n_splits": 5,
+        "node2vec": {
+          "dim": 64,
+          "n_walks": 10,
+          "walk_length": 40,
+          "window": 5,
+          "p": 1.0,
+          "q": 0.5
+        },
+        "gcn": {
+          "hidden": 32,
+          "epochs": 200,
+          "lr": 0.01,
+          "force_linear_fallback": false
+        }
       },
       "rank": {
         "damping": 0.85,
@@ -94,7 +113,7 @@
     "min_sites_1": {
       "min_sites": 1,
       "n_domains": 2014,
-      "pagerank_site_vs_prevalence": {
+      "pagerank_weighted_site_vs_prevalence": {
         "rho": 0.7747,
         "ci_low": 0.7521,
         "ci_high": 0.7975,
@@ -102,7 +121,7 @@
         "n_boot": 2000,
         "ci_level": 0.95
       },
-      "pagerank_uniform_vs_prevalence": {
+      "pagerank_weighted_vs_prevalence": {
         "rho": 0.4715,
         "ci_low": 0.4337,
         "ci_high": 0.5068,
@@ -110,7 +129,15 @@
         "n_boot": 2000,
         "ci_level": 0.95
       },
-      "pagerank_site_vs_teleport_fp_loads": {
+      "pagerank_course_vs_prevalence": {
+        "rho": 0.438,
+        "ci_low": 0.3998,
+        "ci_high": 0.4756,
+        "n": 2014,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_weighted_site_vs_teleport_fp_loads": {
         "rho": 0.5948,
         "ci_low": 0.5602,
         "ci_high": 0.6285,
@@ -138,7 +165,7 @@
     "min_sites_2": {
       "min_sites": 2,
       "n_domains": 1123,
-      "pagerank_site_vs_prevalence": {
+      "pagerank_weighted_site_vs_prevalence": {
         "rho": 0.7895,
         "ci_low": 0.7557,
         "ci_high": 0.8195,
@@ -146,7 +173,7 @@
         "n_boot": 2000,
         "ci_level": 0.95
       },
-      "pagerank_uniform_vs_prevalence": {
+      "pagerank_weighted_vs_prevalence": {
         "rho": 0.5284,
         "ci_low": 0.4748,
         "ci_high": 0.5741,
@@ -154,7 +181,15 @@
         "n_boot": 2000,
         "ci_level": 0.95
       },
-      "pagerank_site_vs_teleport_fp_loads": {
+      "pagerank_course_vs_prevalence": {
+        "rho": 0.4869,
+        "ci_low": 0.4345,
+        "ci_high": 0.5341,
+        "n": 1123,
+        "n_boot": 2000,
+        "ci_level": 0.95
+      },
+      "pagerank_weighted_site_vs_teleport_fp_loads": {
         "rho": 0.5145,
         "ci_low": 0.4659,
         "ci_high": 0.5637,
