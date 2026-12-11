@@ -302,13 +302,15 @@ Chaque figure existe en PNG 200 dpi et en PDF dans `results/figures/`.
 
 | Fichier | Commit qui l'a produit |
 |---|---|
-| `tables_summary.json`, `labels_summary.json`, `graph_summary.json` | `9fd800c` |
+| `controls.json`, `discovery.json`, `rank_summary.json`, `rq1_course.json`, `rq2_classification.json`, `rq3_communities.json`, `rq3_final.json` | `0e03f84` |
+| `graph_summary.json`, `labels_summary.json`, `tables_summary.json` | `9fd800c` |
 | `crawl_errors.json` | `f69d3dd` |
-| `rq3_communities.json` | `eee84d2` |
 | `dns_check.json` | `91c851c` |
-| `rq3_final.json` | `b97a32f` |
-| `rank_summary.json`, `controls.json`, `rq1_course.json`, `rq2_classification.json` | `f69032b` |
-| `discovery.json` | `b7b66cd` |
+
+**Aucun des douze ne porte le suffixe `-dirty`** : chacun a été produit par du code commité.
+Le suffixe ne regarde que `src/`, `tests/`, `config.yaml`, `Makefile` et `pyproject.toml` —
+réécrire un fichier de `results/` ne rend pas un chiffre irreproductible, alors que modifier le
+code, si.
 
 Reproduction complète depuis un dépôt propre :
 
@@ -321,7 +323,7 @@ python -m tm.features.build
 python -m tm.eval.controls
 python -m tm.eval.rq1_course
 make rq3 && python -m tm.eval.rq3_final
-python -m tm.eval.classify
+python -m tm.eval.classify        # ~25 min : 71 960 marches alpha_pq + SGNS + GCN
 python -m tm.discover.top_unknown
 python -m tm.eval.figures
 ```

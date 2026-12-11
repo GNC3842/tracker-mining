@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "f21b14cb8deb6a131dceefd235f40bf7550d6658-dirty",
+    "git_commit": "0e03f84d533db7721450c47f114eaf44510dd8a5",
     "config": {
       "seed": 42,
       "paths": {
@@ -140,7 +140,7 @@
           "tous_singletons": 0.857
         },
         "edges_removed_at_cut": 88,
-        "runtime_s": 19.2
+        "runtime_s": 20.2
       },
       "louvain": {
         "method": "louvain",
@@ -4911,7 +4911,7 @@
           "n_owners": 23,
           "dominant_owner": "Monet Engine Inc.",
           "dominant_share": 0.08,
-          "other_owners": "LiveRamp Holdings, Inc.; Online Media Solutions Ltd. dba Brightcom; Quantcast Corporation",
+          "other_owners": "LiveRamp Holdings, Inc.; OpenX Technologies Inc; Google LLC",
           "example_domains": "criteo.com; adsrvr.org; criteo.net; adnxs.com"
         },
         {
@@ -4920,8 +4920,8 @@
           "n_owners": 7,
           "dominant_owner": "Alibaba Group",
           "dominant_share": 0.44,
-          "other_owners": "Snap Inc.; Reddit Inc.; Spotify AB",
-          "example_domains": "redditstatic.com; reddit.com; alicdn.com; aliyuncs.com"
+          "other_owners": "Snap Inc.; Spotify AB; Pinterest, Inc.",
+          "example_domains": "reddit.com; redditstatic.com; alicdn.com; aliyuncs.com"
         },
         {
           "community": 2,
@@ -4929,7 +4929,7 @@
           "n_owners": 5,
           "dominant_owner": "Google LLC",
           "dominant_share": 0.47,
-          "other_owners": "Facebook, Inc.; ByteDance Ltd.; Cloudflare, Inc.",
+          "other_owners": "Facebook, Inc.; Cloudflare, Inc.; Microsoft Corporation",
           "example_domains": "googletagmanager.com; google.com; gstatic.com; google-analytics.com"
         },
         {
@@ -4999,7 +4999,7 @@
           "tous_singletons": 0.8393
         },
         "edges_removed_at_cut": 86,
-        "runtime_s": 20.7
+        "runtime_s": 23.8
       },
       "louvain": {
         "method": "louvain",
