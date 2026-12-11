@@ -212,8 +212,9 @@ def fig_rq1_spearman(ctx):
   ax.barh(y, rho, xerr=[lo, hi], color=C_MAIN, height=0.6,
           error_kw=dict(ecolor="#333", lw=1.1, capsize=3))
   ax.set_yticks(y, [n for n, _ in items], fontsize=9)
-  for i, v in enumerate(rho):
-    ax.text(v + 0.02, i, f"{v:.3f}", va="center", fontsize=8)
+  # Étiquette posée après la BORNE HAUTE de l'IC, sinon elle chevauche la barre d'erreur.
+  for i, (_, v) in enumerate(items):
+    ax.text(v["ci_high"] + 0.025, i, f"{v['rho']:.3f}", va="center", fontsize=8)
   ax.set_xlim(0, 1)
   ax.set_xlabel("Spearman ρ with prevalence (95% bootstrap CI)")
   n = ctx["rq1"]["n_nodes_with_tp_edge"]

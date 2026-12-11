@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "git_commit": "b97a32f4dbe1e0c2add956b28ace13fa80099046-dirty",
+    "git_commit": "f69032b633e226b5057d7184ef0d43cb6dc5f2b3-dirty",
     "config": {
       "seed": 42,
       "paths": {
@@ -71,7 +71,12 @@
           "walk_length": 40,
           "window": 5,
           "p": 1.0,
-          "q": 0.5
+          "q": 0.5,
+          "negatives": 5,
+          "epochs": 3,
+          "batch": 8192,
+          "lr": 0.01,
+          "max_pairs": 8000000
         },
         "gcn": {
           "hidden": 32,
@@ -92,13 +97,14 @@
   "n_negative": 189,
   "prevalence": 0.6881,
   "n_groups": 400,
-  "n_features": 46,
+  "n_features": 47,
   "feature_names": [
     "n_sites",
     "fp_loads",
     "implicit_share",
-    "pagerank_site",
-    "pagerank_uniform",
+    "pagerank_course",
+    "pagerank_weighted",
+    "pagerank_weighted_site",
     "authority",
     "hub",
     "in_w",
@@ -147,32 +153,32 @@
       "n_splits": 5,
       "metrics": {
         "precision": {
-          "mean": 0.8356,
-          "std": 0.1028
+          "mean": 0.8368,
+          "std": 0.1057
         },
         "recall": {
-          "mean": 0.7367,
-          "std": 0.0567
+          "mean": 0.7327,
+          "std": 0.0476
         },
         "f1": {
-          "mean": 0.7756,
-          "std": 0.0326
+          "mean": 0.7744,
+          "std": 0.0349
         },
         "average_precision": {
-          "mean": 0.9008,
-          "std": 0.0524
+          "mean": 0.9,
+          "std": 0.0544
         },
         "mcc": {
-          "mean": 0.3962,
-          "std": 0.0836
+          "mean": 0.3981,
+          "std": 0.0686
         }
       },
       "per_fold_f1": [
-        0.7288,
+        0.7179,
         0.7532,
-        0.8242,
-        0.7907,
-        0.7811
+        0.8171,
+        0.7953,
+        0.7882
       ],
       "pr_curve_11pt": {
         "recall": [
@@ -190,22 +196,84 @@
         ],
         "precision": [
           1.0,
-          0.9722,
-          0.97,
-          0.9384,
-          0.929,
-          0.9055,
-          0.8763,
-          0.8542,
-          0.8235,
-          0.8077,
+          0.9714,
+          0.9703,
+          0.9427,
+          0.9305,
+          0.9091,
+          0.8776,
+          0.8517,
+          0.8226,
+          0.8112,
           0.6893
         ]
       },
-      "runtime_s": 0.3
+      "runtime_s": 0.2
     },
-    "node2vec": {
-      "model": "node2vec",
+    "node2vec_sgns": {
+      "model": "node2vec_sgns",
+      "n_splits": 5,
+      "metrics": {
+        "precision": {
+          "mean": 0.8243,
+          "std": 0.1136
+        },
+        "recall": {
+          "mean": 0.7718,
+          "std": 0.0626
+        },
+        "f1": {
+          "mean": 0.7908,
+          "std": 0.0642
+        },
+        "average_precision": {
+          "mean": 0.855,
+          "std": 0.0878
+        },
+        "mcc": {
+          "mean": 0.4046,
+          "std": 0.1097
+        }
+      },
+      "per_fold_f1": [
+        0.6949,
+        0.8214,
+        0.8521,
+        0.7349,
+        0.8508
+      ],
+      "pr_curve_11pt": {
+        "recall": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "precision": [
+          1.0,
+          0.8994,
+          0.8994,
+          0.8994,
+          0.8789,
+          0.8659,
+          0.8581,
+          0.8403,
+          0.7971,
+          0.7601,
+          0.6985
+        ]
+      },
+      "runtime_s": 0.2
+    },
+    "node2vec_svd_ppmi": {
+      "model": "node2vec_svd_ppmi",
       "n_splits": 5,
       "metrics": {
         "precision": {
@@ -271,32 +339,32 @@
       "n_splits": 5,
       "metrics": {
         "precision": {
-          "mean": 0.8507,
-          "std": 0.097
+          "mean": 0.8347,
+          "std": 0.1065
         },
         "recall": {
-          "mean": 0.8067,
-          "std": 0.0637
+          "mean": 0.8069,
+          "std": 0.0427
         },
         "f1": {
-          "mean": 0.8203,
-          "std": 0.0262
+          "mean": 0.814,
+          "std": 0.0419
         },
         "average_precision": {
-          "mean": 0.8929,
-          "std": 0.0742
+          "mean": 0.8854,
+          "std": 0.0667
         },
         "mcc": {
-          "mean": 0.4717,
-          "std": 0.083
+          "mean": 0.443,
+          "std": 0.0737
         }
       },
       "per_fold_f1": [
-        0.7705,
-        0.8182,
-        0.8353,
-        0.8432,
-        0.8343
+        0.7333,
+        0.8263,
+        0.8193,
+        0.8387,
+        0.8523
       ],
       "pr_curve_11pt": {
         "recall": [
@@ -314,16 +382,16 @@
         ],
         "precision": [
           1.0,
-          0.9462,
-          0.9462,
-          0.9366,
-          0.918,
-          0.9034,
-          0.8944,
-          0.8839,
-          0.8578,
-          0.8326,
-          0.695
+          0.9444,
+          0.9118,
+          0.9101,
+          0.9101,
+          0.896,
+          0.8889,
+          0.8743,
+          0.8413,
+          0.8262,
+          0.6985
         ]
       },
       "runtime_s": 18.1
@@ -438,7 +506,9 @@
     }
   },
   "notes": [
-    "node2vec : marches en 766s ; embeddings par SVD de la co-occurrence PPMI (gensim ne compile pas contre numpy 2 dans cet environnement)",
+    "node2vec : 71960 marches alpha_pq en 855s, partagées par les deux variantes",
+    "node2vec_sgns : skip-gram + negative sampling (PyTorch), méthode du cours",
+    "node2vec_svd_ppmi : SVD de la co-occurrence PPMI, variante (Levy & Goldberg 2014) ; gensim ne compile pas contre numpy 2",
     "gcn : PyTorch CPU, 2 couches"
   ],
   "tables": [

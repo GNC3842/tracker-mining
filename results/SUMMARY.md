@@ -67,12 +67,31 @@ IC à 95 % par bootstrap sur les paires, 2 000 tirages, graine 42.
 
 | Mesure | ρ avec la prévalence | IC 95 % | Figure |
 |---|---|---|---|
-| PageRank ancré sur les sites | **0,775** | [0,752 ; 0,798] | `fig_rq1_spearman` |
+| PageRank pondéré ancré *(mesure principale)* | **0,775** | [0,752 ; 0,798] | `fig_rq1_spearman` |
 | Degree prestige | 0,564 | [0,530 ; 0,598] | `fig_rq1_spearman` |
-| PageRank uniforme (formule du cours) | 0,472 | [0,434 ; 0,507] | `fig_rq1_spearman` |
-| Proximity prestige | 0,465 | [0,428 ; 0,503] | `fig_rq1_spearman` |
+| PageRank pondéré | 0,471 | [0,434 ; 0,507] | `fig_rq1_spearman` |
 | Autorité HITS | 0,469 | [0,433 ; 0,506] | `fig_rq1_spearman` |
+| Proximity prestige | 0,465 | [0,428 ; 0,503] | `fig_rq1_spearman` |
+| **PageRank (cours, non pondéré)** | **0,438** | [0,400 ; 0,476] | `fig_rq1_spearman` |
 | Betweenness | 0,400 | [0,358 ; 0,441] | `fig_rq1_spearman` |
+| Hub HITS | 0,263 | [0,218 ; 0,305] | `fig_rq1_spearman` |
+
+Les trois variantes de PageRank sont publiées séparément, de la plus fidèle au cours à la plus
+adaptée au problème :
+
+| Variante | Graphe | Téléportation | Statut |
+|---|---|---|---|
+| `pagerank_course` | binaire, A > 0 | uniforme 1/N | **formule de L03-1, sans adaptation** |
+| `pagerank_weighted` | A[u,v] = nombre de sites | uniforme 1/N | adaptation |
+| `pagerank_weighted_site` | A[u,v] = nombre de sites | ∝ `fp_loads` | adaptation, mesure principale |
+
+d = 0,85 et nœud pendant redistribué sur le vecteur de téléportation dans les trois cas.
+Le ρ monte de 0,438 à 0,775 en passant de la formule nue à la version ancrée : **c'est
+l'adaptation qui rapproche PageRank du comptage**, pas la formule du cours. À dire tel quel.
+
+**Normalisations** (`rq1_course.json`, champ `method_notes`) : la betweenness de G_inc est
+**orientée** et en **comptage brut** (`normalized=False`, pas de division par (n−1)(n−2)) ;
+HITS normalise en **L2** à chaque itération et s'arrête sur la norme **L1** de l'écart.
 
 **Contrôle décisif** (`controls.json`) : ρ(PageRank ancré, `fp_loads`) = **0,595** [0,560 ; 0,629].
 `fp_loads` est le vecteur de téléportation du PageRank ancré. Si ce ρ avait été proche de 1, la
@@ -134,21 +153,28 @@ Figures : `fig_gn_modularity`, `fig_community_sizes`, `fig_communities_graph`.
 ## 5. RQ2 — classification traceur / non-traceur (L03-2, L03-3, L02 §4)
 
 Source : `rq2_classification.json` (commit `b97a32f`). 606 exemples (417 positifs, 189 négatifs),
-400 groupes, 46 features. Validation croisée à 5 plis **groupée par propriétaire** ; un domaine
+400 groupes, 47 features. Validation croisée à 5 plis **groupée par propriétaire** ; un domaine
 sans propriétaire forme son propre groupe.
 
 | Modèle | Précision | Rappel | F1 | Précision moyenne | MCC |
 |---|---|---|---|---|---|
-| **GCN** (2 couches) | 0,851 ± 0,097 | 0,807 ± 0,064 | **0,820 ± 0,026** | 0,893 ± 0,074 | **0,472 ± 0,083** |
-| node2vec + régression log. | 0,820 ± 0,097 | 0,756 ± 0,052 | 0,781 ± 0,042 | 0,868 ± 0,062 | 0,370 ± 0,116 |
-| Régression logistique | 0,836 ± 0,103 | 0,737 ± 0,057 | 0,776 ± 0,033 | **0,901 ± 0,052** | 0,396 ± 0,084 |
-| baseline « tout traceur » | 0,688 | 1,000 | *0,815* | 0,688 | 0,000 |
+| **GCN** (2 couches, transductif) | 0,835 ± 0,106 | 0,807 ± 0,043 | **0,814 ± 0,042** | 0,885 ± 0,067 | **0,443 ± 0,074** |
+| node2vec **skip-gram + negative sampling** *(méthode du cours)* | 0,824 ± 0,114 | 0,772 ± 0,063 | 0,791 ± 0,064 | 0,855 ± 0,088 | 0,405 ± 0,110 |
+| node2vec SVD-PPMI *(variante, Levy & Goldberg 2014)* | 0,820 ± 0,097 | 0,756 ± 0,052 | 0,781 ± 0,042 | 0,868 ± 0,062 | 0,370 ± 0,116 |
+| Régression logistique (47 features) | 0,837 ± 0,106 | 0,733 ± 0,048 | 0,774 ± 0,035 | **0,900 ± 0,054** | 0,398 ± 0,069 |
+| baseline « tout traceur » | 0,688 | 1,000 | 0,815 | 0,688 | 0,000 |
 | baseline hasard | 0,688 | 0,500 | 0,579 | 0,688 | 0,000 |
 
-**Le point à ne pas cacher** : sur le F1, le meilleur modèle (0,820) ne bat presque pas
-« tout est un traceur » (0,815). Avec 69 % de positifs, le F1 ne discrimine rien. C'est la
-précision moyenne (0,90 contre 0,688) et le MCC (0,47 contre 0) qui montrent que les modèles
-apprennent réellement. C'est exactement pourquoi L02 §4 impose plusieurs métriques.
+**Le point à ne pas cacher** : sur le F1, **aucun modèle ne bat « tout est un traceur »**
+(0,815) — le meilleur, le GCN, fait 0,814. Avec 69 % de positifs, le F1 ne discrimine rien.
+C'est la précision moyenne (0,90 contre 0,688) et le MCC (0,44 contre 0) qui montrent que les
+modèles apprennent réellement. C'est exactement pourquoi L02 §4 impose plusieurs métriques.
+
+**Les deux variantes de node2vec partent des mêmes 71 960 marches α_pq** (855 s de génération,
+partagées). Le skip-gram avec negative sampling, la méthode du cours, fait un peu mieux que la
+SVD-PPMI sur le F1 (0,791 contre 0,781) et le MCC (0,405 contre 0,370), un peu moins bien sur la
+précision moyenne (0,855 contre 0,868). Les écarts sont inférieurs à un écart-type entre plis :
+**on ne peut pas conclure qu'une variante est meilleure**, seulement qu'elles se valent.
 
 Figures : `fig_rq2_pr_curves` (11 points interpolés), `fig_rq2_metrics`.
 Tableau : `results/tables/rq2_metrics.csv` et `.tex`.
@@ -167,6 +193,54 @@ Têtes de liste : `qipxcokfe.in` (p = 0,9996), `onmarketer.net` (0,9994), `autoa
 **Non terminé** : `label_A` et `label_B` sont vides. Une fois annotées à deux,
 `python -m tm.discover.evaluate` calcule le κ de Cohen, p(i) à chaque rang, la précision moyenne,
 et trace `fig_discovery_precision`. Le script refuse de tourner tant que les colonnes sont vides.
+
+---
+
+## 6 bis. Alignement sur le cours
+
+| Méthode du cours | Leçon | Où | Adaptation | Pourquoi |
+|---|---|---|---|---|
+| PageRank | L03-1 | RQ1, `pagerank_course` | **aucune** | graphe binaire, d = 0,85, pendant → 1/N |
+| PageRank | L03-1 | RQ1, `pagerank_weighted` | poids = nombre de sites | une arête vue sur 1 000 sites n'a pas le même sens qu'une arête vue sur 1 |
+| PageRank | L03-1 | RQ1, `pagerank_weighted_site` | téléportation ∝ `fp_loads` | le surfeur doit repartir d'un tiers réellement chargé par un site, pas d'un tiers au hasard |
+| HITS | L03-1 | RQ1 | **sans root set ni base set** | il n'y a pas de requête : on applique au graphe d'inclusion entier. Effet TKC connu, d'où `hits_per_component` disponible mais non publiée |
+| Degree prestige | L03-1 | RQ1 | aucune | d_I(i)/(n−1) |
+| Proximity prestige | L03-1 | RQ1 | aucune | (\|I_i\|/(n−1)) ÷ distance moyenne de I_i à i |
+| Betweenness | L03-1 | RQ1, RQ3 | orientée sur G_inc, non orientée dans Girvan–Newman ; comptage brut | G_inc est orienté ; Girvan–Newman opère sur G_co non orienté, comme dans le cours |
+| Girvan–Newman | L03-2 | RQ3 | appliqué au **périmètre restreint** (244 nœuds) | coût O(nm²) : 1,3 min sur 244 nœuds, plusieurs jours sur les 3 596 |
+| node2vec | L03-2 | RQ2 | skip-gram + negative sampling **réécrit en PyTorch** | gensim ne compile pas contre numpy 2. Les marches α_pq et l'objectif sont ceux du cours |
+| GCN | L03-3 | RQ2, découverte | **transductif**, sur G_inc symétrisé ∪ G_co | un GCN ne lit qu'un graphe, et les deux relations (« charge » et « co-occurre ») sont complémentaires |
+| Précision, rappel, F1, courbe P-R à 11 points | L02 §4 | RQ2, découverte | aucune | — |
+| Précision moyenne, p(i) au rang i | L02 §4 | RQ2, découverte | aucune | — |
+
+**HITS sans root set ni base set.** Le HITS du cours part d'une requête : on construit un root set
+par recherche, on l'étend en base set par les liens entrants et sortants, puis on itère dessus.
+Ici il n'y a pas de requête — l'objet d'étude est le graphe entier. Les scores publiés sont donc
+globaux, et le classement des autorités est celui de tout l'écosystème, pas d'un sujet.
+
+**GCN transductif.** Le graphe entier, features comprises, est vu à chaque passe ; seule la
+**perte** est calculée sur les nœuds d'entraînement. Un domaine de test influence donc les
+représentations apprises par sa seule position dans le graphe. C'est le cadre semi-supervisé
+standard de L03-3, et il est licite ici parce qu'aucune feature ne contient d'étiquette
+(`tests/test_leakage.py`). Il serait en revanche abusif d'annoncer ces scores comme une
+performance *inductive* sur un domaine jamais vu.
+
+## 6 ter. Outils hors cours
+
+Chacun est utilisé parce que le cours ne fournit pas d'équivalent pour la question posée.
+
+| Outil | Ce qu'il fait ici | Référence |
+|---|---|---|
+| Modularité Q | note la qualité d'une partition ; sert de critère de coupe à Girvan–Newman | Newman & Girvan, *Phys. Rev. E* 69, 2004 |
+| Louvain | optimise Q gloutonnement ; seule méthode de communautés qui passe sur 3 596 nœuds | Blondel, Guillaume, Lambiotte & Lefebvre, *JSTAT*, 2008 |
+| ARI | accord entre deux partitions, **corrigé du hasard** ; c'est la mesure citable seule de RQ3 | Hubert & Arabie, *Journal of Classification*, 1985 |
+| NMI | information mutuelle normalisée ; **non corrigée du hasard**, donc toujours accompagnée de ses points de référence | Strehl & Ghosh, *JMLR*, 2002 |
+| MCC | corrélation binaire qui reste basse quand un classifieur répond toujours la même chose, contrairement au F1 | Matthews, *BBA*, 1975 |
+| Spearman + bootstrap | corrélation de rangs et son IC à 95 % par rééchantillonnage des paires | Efron, *Annals of Statistics*, 1979 |
+| κ de Cohen | accord entre les deux annotateurs, corrigé du hasard | Cohen, *Educ. Psychol. Meas.*, 1960 |
+| PPMI + SVD | variante d'embedding ; factorise implicitement l'objectif de skip-gram | Levy & Goldberg, *NeurIPS*, 2014 |
+| GroupKFold | empêche les domaines d'une même entreprise d'être à la fois en entraînement et en test | scikit-learn |
+| Public Suffix List (section privée) | distingue un client d'un service (cloudfront.net) d'une entreprise | publicsuffix.org |
 
 ---
 
@@ -198,7 +272,7 @@ et trace `fig_discovery_precision`. Le script refuse de tourner tant que les col
 
 | Étape | Prévu | Fait | Pourquoi |
 |---|---|---|---|
-| node2vec | Word2Vec skip-gram (gensim) | SVD de la co-occurrence PPMI des marches | gensim ne compile pas contre numpy 2. Les marches biaisées α_pq sont bien celles du cours et sont testées. |
+| node2vec | Word2Vec skip-gram (gensim) | **skip-gram + negative sampling réécrit en PyTorch** ; la SVD-PPMI devient une variante publiée à côté | gensim ne compile pas contre numpy 2. L'objectif et les marches α_pq sont ceux du cours ; seule la bibliothèque change. |
 | Girvan–Newman | limiter à 300 domaines si > 45 min | **non utilisé** | une passe mesurée à 0,080 s, total 1,3 min sur les 943 arêtes |
 | GCN | version linéaire Â²X si PyTorch bloque | **non utilisé** | torch 2.15.0+cpu installé et entraîné |
 | Contrôle DNS | sauter si dnspython ou réseau bloquent | **non utilisé** | dnspython installé, 100 domaines testés |
@@ -218,7 +292,7 @@ et trace `fig_discovery_precision`. Le script refuse de tourner tant que les col
 | `fig_gn_modularity` | modularité au fil des retraits, coupe marquée | RQ3 | oui |
 | `fig_community_sizes` | tailles des communautés, GN contre Louvain | RQ3 | non |
 | `fig_communities_graph` | périmètre restreint coloré par communauté | RQ3 | **oui, essentielle** |
-| `fig_rq2_pr_curves` | P-R interpolée à 11 points, par modèle | RQ2 | oui |
+| `fig_rq2_pr_curves` | P-R interpolée à 11 points, 4 modèles + 2 baselines | RQ2 | oui |
 | `fig_rq2_metrics` | F1, précision moyenne, MCC, avec baselines | RQ2 | **oui, essentielle** |
 | `fig_discovery_precision` | p(i) au rang i après annotation | Découverte | oui — **à produire** |
 
@@ -228,12 +302,12 @@ Chaque figure existe en PNG 200 dpi et en PDF dans `results/figures/`.
 
 | Fichier | Commit qui l'a produit |
 |---|---|
-| `tables_summary.json`, `labels_summary.json`, `graph_summary.json`, `rank_summary.json` | `9fd800c` |
+| `tables_summary.json`, `labels_summary.json`, `graph_summary.json` | `9fd800c` |
 | `crawl_errors.json` | `f69d3dd` |
-| `controls.json`, `rq3_communities.json` | `eee84d2` |
+| `rq3_communities.json` | `eee84d2` |
 | `dns_check.json` | `91c851c` |
-| `rq1_course.json` | `20fc1e8` |
-| `rq2_classification.json`, `rq3_final.json` | `b97a32f` |
+| `rq3_final.json` | `b97a32f` |
+| `rank_summary.json`, `controls.json`, `rq1_course.json`, `rq2_classification.json` | `f69032b` |
 | `discovery.json` | `b7b66cd` |
 
 Reproduction complète depuis un dépôt propre :
