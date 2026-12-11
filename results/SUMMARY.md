@@ -62,7 +62,7 @@ couverture d'un facteur 3,6.
 
 ## 3. RQ1 — classement (L03-1)
 
-Source : `rq1_course.json` (commit `20fc1e8`), 2 014 nœuds ayant au moins une arête tiers → tiers.
+Source : `rq1_course.json` (commit `0e03f84`), 2 014 nœuds ayant au moins une arête tiers → tiers.
 IC à 95 % par bootstrap sur les paires, 2 000 tirages, graine 42.
 
 | Mesure | ρ avec la prévalence | IC 95 % | Figure |
@@ -115,7 +115,7 @@ Tableau : `results/tables/rq1_top15.csv` et `.tex`.
 
 ## 4. RQ3 — communautés (L03-2)
 
-Source : `rq3_final.json` (commit `b97a32f`). Périmètre restreint : 244 domaines, 80 propriétaires,
+Source : `rq3_final.json` (commit `0e03f84`). Périmètre restreint : 244 domaines, 80 propriétaires,
 943 arêtes. Trois filtres, chacun motivé : nœud non isolé dans G_co, domaine **pas sous un suffixe
 de la section privée de la PSL** (critère fixé a priori, pas une liste de noms), propriétaire
 possédant ≥ 2 domaines parmi ceux qui restent.
@@ -152,7 +152,7 @@ Figures : `fig_gn_modularity`, `fig_community_sizes`, `fig_communities_graph`.
 
 ## 5. RQ2 — classification traceur / non-traceur (L03-2, L03-3, L02 §4)
 
-Source : `rq2_classification.json` (commit `b97a32f`). 606 exemples (417 positifs, 189 négatifs),
+Source : `rq2_classification.json` (commit `0e03f84`). 606 exemples (417 positifs, 189 négatifs),
 400 groupes, 47 features. Validation croisée à 5 plis **groupée par propriétaire** ; un domaine
 sans propriétaire forme son propre groupe.
 
@@ -183,12 +183,11 @@ Tableau : `results/tables/rq2_metrics.csv` et `.tex`.
 
 ## 6. Découverte
 
-Source : `discovery.json` (commit `b7b66cd`). Le GCN entraîné sur les 606 étiquetés classe les
+Source : `discovery.json` (commit `0e03f84`). Le GCN entraîné sur les 606 étiquetés classe les
 **452 domaines `unknown` vus sur ≥ 2 sites**. Les 30 premiers sont dans
 `results/discovery_top30.csv`, avec une URL d'exemple et leurs parents fréquents.
 
-Têtes de liste : `qipxcokfe.in` (p = 0,9996), `onmarketer.net` (0,9994), `autoads.asia` (0,9986),
-`novaontech.com` (0,9986), `delivrfy.cloud` (0,9652, sur 38 sites).
+Têtes de liste : `qipxcokfe.in` (0,9990), `onmarketer.net` (0,9985), `novaontech.com` (0,9968), `autoads.asia` (0,9968), `vietjack.com` (0,9948).
 
 **Non terminé** : `label_A` et `label_B` sont vides. Une fois annotées à deux,
 `python -m tm.discover.evaluate` calcule le κ de Cohen, p(i) à chaque rang, la précision moyenne,
