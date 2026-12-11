@@ -378,14 +378,22 @@ def fig_communities_graph(ctx):
                          node_size=[30 + 3.5 * np.sqrt(n_sites.get(d, 1)) * 4 for d in nodes],
                          node_color=[color.get(comm[d], "#cccccc") for d in nodes],
                          alpha=0.9, linewidths=0)
-  # Un nom par grande communauté : le domaine le plus présent, et son propriétaire.
-  for c in big:
+  # Un nom par grande communauté, posé sur le CENTROÏDE et non sur le nœud le
+  # plus gros : au centre du graphe les gros nœuds se touchent et les étiquettes
+  # se recouvrent. Décalages alternés pour la même raison.
+  import itertools
+  offs = itertools.cycle([(14, 14), (14, -18), (-16, 16), (-16, -20), (0, 24), (0, -26)])
+  for c in big[:6]:
     members = [d for d in nodes if comm[d] == c]
     lead = max(members, key=lambda d: n_sites.get(d, 0))
     own = Counter(owner[d] for d in members).most_common(1)[0][0]
-    ax.annotate(f"{lead}\n({own}, n={len(members)})", xy=pos[lead], fontsize=7.5,
-                xytext=(6, 6), textcoords="offset points",
-                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.75))
+    cx = float(np.mean([pos[d][0] for d in members]))
+    cy = float(np.mean([pos[d][1] for d in members]))
+    ax.annotate(f"{lead}\n({own}, n={len(members)})", xy=(cx, cy), fontsize=7.5,
+                xytext=next(offs), textcoords="offset points", ha="center",
+                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#bbb", lw=0.5,
+                          alpha=0.92),
+                arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
   v = ctx["rq3"]["variants"]["psl_private_suffix"]
   ax.set_title("Co-occurrence graph, restricted perimeter\n"
                f"colour = Girvan–Newman community, ARI vs owners = "
