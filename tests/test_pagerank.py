@@ -84,4 +84,8 @@ def test_invalid_inputs():
     with pytest.raises(ValueError):
         pagerank(sp.csr_matrix((2, 3)))
     with pytest.raises(ValueError):
-        pagerank(sp.csr_matrix((2, 2)), d=1.0)
+        pagerank(sp.csr_matrix((2, 2)), d=1.5)
+    with pytest.raises(ValueError):
+        pagerank(sp.csr_matrix((2, 2)), d=-0.1)
+    # d = 1.0 est désormais accepté : c'est le cas de l'exemple du cours
+    # (voir tests/test_prestige.py), avec la réserve notée dans pagerank().

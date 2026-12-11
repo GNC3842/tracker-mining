@@ -43,8 +43,12 @@ def pagerank(A, d=0.85, tol=1e-10, max_iter=1000, personalization=None):
   n = A.shape[0]
   if A.shape[0] != A.shape[1]:
     raise ValueError("matrice d'adjacence non carrée")
-  if not 0 <= d < 1:
-    raise ValueError("d doit être dans [0, 1)")
+  if not 0 <= d <= 1:
+    raise ValueError("d doit être dans [0, 1]")
+  # d = 1 : plus de téléportation, l'itération n'est plus une contraction et la
+  # convergence n'est garantie que si la chaîne est irréductible et apériodique.
+  # Autorisé pour reproduire l'exemple des slides ; sur un vrai graphe, garder
+  # d < 1 (converged=False signalera le cas contraire).
   if n == 0:
     return RankResult(np.zeros(0), 0, True)
 
