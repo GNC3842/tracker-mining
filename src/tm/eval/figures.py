@@ -33,6 +33,17 @@ LABEL_COLORS = {"tracking": C_FAIL, "non_tracking": C_OK, "uncategorized": C_WAR
                 "unknown": C_GREY, "ambiguous": C_ALT}
 
 
+
+def _ranks_with_labels(interim):
+  """ranks.parquet enrichi de l'étiquette, utilisé par plusieurs figures."""
+  r = pq.read_table(interim / "ranks.parquet").to_pandas()
+  lab = pq.read_table(interim / "labels.parquet",
+                      columns=["domain", "label", "owner"]).to_pandas()
+  out = r.merge(lab, on="domain", how="left")
+  out["label"] = out["label"].fillna("unknown")
+  return out
+
+
 def save(fig, name, outdir):
   """PNG 200 dpi + PDF, même nom de base."""
   outdir.mkdir(parents=True, exist_ok=True)
@@ -148,8 +159,147 @@ def fig_longtail(ctx):
   return save(fig, "fig_longtail", ctx["outdir"])
 
 
+# --- RQ1 -----------------------------------------------------------------
+def _annotate(ax, df, names, xcol, ycol, fontsize=7.5):
+  """Étiquette quelques domaines nommés, sans chevaucher les points."""
+  import itertools
+  offsets = itertools.cycle([(8, 6), (8, -10), (-10, 8), (-10, -12)])
+  for name in names:
+    row = df[df.domain == name]
+    if row.empty:
+      continue
+    r = row.iloc[0]
+    ax.annotate(name, xy=(r[xcol], r[ycol]), xytext=next(offsets),
+                textcoords="offset points", fontsize=fontsize,
+                arrowprops=dict(arrowstyle="-", color=C_GREY, lw=0.5))
+
+
+def fig_pagerank_vs_prevalence(ctx):
+  """PageRank ancré contre simple comptage de sites, en log-log."""
+  df = ctx["ranks_full"]
+  linked = df[(df.in_deg + df.out_deg) > 0]
+  fig, ax = plt.subplots(figsize=(6.5, 5))
+  for lab in ["unknown", "uncategorized", "non_tracking", "ambiguous", "tracking"]:
+    sel = linked[linked.label == lab]
+    ax.scatter(sel.n_sites, sel.pagerank_site, s=10, alpha=0.55,
+               color=LABEL_COLORS[lab], label=lab, edgecolors="none")
+  ax.set_xscale("log")
+  ax.set_yscale("log")
+  top10 = list(linked.nlargest(10, "pagerank_site").domain)
+  _annotate(ax, linked, top10 + ["criteo.com"], "n_sites", "pagerank_site")
+  ax.set_xlabel("Prevalence: number of sites (log)")
+  ax.set_ylabel("Site-anchored PageRank (log)")
+  rho = ctx["rq1"]["spearman_vs_prevalence"]["pagerank_site"]["rho"]
+  ax.set_title(f"PageRank vs prevalence (Spearman ρ = {rho:.3f})")
+  ax.legend(fontsize=7.5, frameon=False, loc="upper left")
+  ax.grid(alpha=0.2, which="both", lw=0.4)
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_pagerank_vs_prevalence", ctx["outdir"])
+
+
+def fig_rq1_spearman(ctx):
+  """ρ de chaque mesure contre la prévalence, avec son IC bootstrap."""
+  sp = ctx["rq1"]["spearman_vs_prevalence"]
+  names = {"pagerank_site": "PageRank (site-anchored)", "pagerank_uniform": "PageRank (uniform)",
+           "degree_prestige": "Degree prestige", "proximity_prestige": "Proximity prestige",
+           "authority": "HITS authority", "hub": "HITS hub", "betweenness": "Betweenness"}
+  items = sorted(((names[k], sp[k]) for k in names if sp.get(k)),
+                 key=lambda t: t[1]["rho"])
+  y = np.arange(len(items))
+  rho = [v["rho"] for _, v in items]
+  lo = [v["rho"] - v["ci_low"] for _, v in items]
+  hi = [v["ci_high"] - v["rho"] for _, v in items]
+  fig, ax = plt.subplots(figsize=(6.8, 4))
+  ax.barh(y, rho, xerr=[lo, hi], color=C_MAIN, height=0.6,
+          error_kw=dict(ecolor="#333", lw=1.1, capsize=3))
+  ax.set_yticks(y, [n for n, _ in items], fontsize=9)
+  for i, v in enumerate(rho):
+    ax.text(v + 0.02, i, f"{v:.3f}", va="center", fontsize=8)
+  ax.set_xlim(0, 1)
+  ax.set_xlabel("Spearman ρ with prevalence (95% bootstrap CI)")
+  n = ctx["rq1"]["n_nodes_with_tp_edge"]
+  ax.set_title(f"Do graph measures say more than counting? (n = {n})")
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_rq1_spearman", ctx["outdir"])
+
+
+def fig_hits_hub_authority(ctx):
+  """Hub contre autorité : qui charge les autres, qui est chargé."""
+  df = ctx["ranks_full"]
+  linked = df[(df.in_deg + df.out_deg) > 0].copy()
+  eps = 1e-12
+  fig, ax = plt.subplots(figsize=(6.2, 5))
+  ax.scatter(linked.hub + eps, linked.authority + eps, s=10, alpha=0.5,
+             color=C_MAIN, edgecolors="none")
+  ax.set_xscale("log")
+  ax.set_yscale("log")
+  _annotate(ax, linked.assign(hub=linked.hub + eps, authority=linked.authority + eps),
+            ["googletagmanager.com", "doubleclick.net", "google.com"], "hub", "authority")
+  ax.set_xlabel("Hub score (loads others, log)")
+  ax.set_ylabel("Authority score (loaded by others, log)")
+  ax.set_title("HITS: tag managers are hubs, ad exchanges are authorities")
+  ax.grid(alpha=0.2, which="both", lw=0.4)
+  ax.spines[["top", "right"]].set_visible(False)
+  return save(fig, "fig_hits_hub_authority", ctx["outdir"])
+
+
+def fig_inclusion_subgraph(ctx):
+  """Sous-graphe d'inclusion des 30 meilleurs domaines par PageRank ancré.
+
+  Disposition circulaire ordonnée par PageRank décroissant, étiquettes placées
+  radialement : avec 30 nœuds très inégaux, un layout à ressorts tasse tout le
+  monde au centre et les noms deviennent illisibles.
+  """
+  import networkx as nx
+
+  from tm.graph.io import load_graph
+  A, doms = load_graph(ctx["interim"], "g_inc")
+  df = ctx["ranks_full"]
+  top = df.nlargest(30, "pagerank_site").reset_index(drop=True)
+  idx = {d: i for i, d in enumerate(doms)}
+  keep = [idx[d] for d in top.domain if d in idx]
+  sub = A[keep][:, keep]
+  names = list(top.domain)
+  G = nx.relabel_nodes(nx.from_scipy_sparse_array(sub, create_using=nx.DiGraph),
+                       {i: names[i] for i in range(len(names))})
+
+  n = len(names)
+  ang = {d: 2 * np.pi * i / n + np.pi / 2 for i, d in enumerate(names)}
+  pos = {d: (np.cos(a), np.sin(a)) for d, a in ang.items()}
+  pr = dict(zip(top.domain, top.pagerank_site))
+  lab = dict(zip(top.domain, top.label))
+
+  fig, ax = plt.subplots(figsize=(8.5, 8.5))
+  if G.number_of_edges():
+    w = np.array([d.get("weight", 1.0) for _, _, d in G.edges(data=True)])
+    nx.draw_networkx_edges(G, pos, ax=ax, alpha=0.35, edge_color=C_GREY,
+                           width=0.3 + 2.0 * w / w.max(), arrowsize=6,
+                           node_size=600, connectionstyle="arc3,rad=0.18")
+  nx.draw_networkx_nodes(G, pos, ax=ax, nodelist=names,
+                         node_size=[80 + 9000 * pr[d] for d in names],
+                         node_color=[LABEL_COLORS.get(lab[d], C_GREY) for d in names],
+                         alpha=0.92, linewidths=0)
+  for d, a in ang.items():
+    x, y = np.cos(a) * 1.13, np.sin(a) * 1.13
+    ax.text(x, y, d, fontsize=7, ha="left" if -np.pi / 2 < a % (2 * np.pi) < np.pi / 2 else "right",
+            va="center", rotation=np.degrees(a) + (180 if np.cos(a) < 0 else 0),
+            rotation_mode="anchor")
+  handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=k, markersize=7)
+             for k, c in LABEL_COLORS.items()]
+  ax.legend(handles=handles, fontsize=8, frameon=False, loc="upper left",
+            bbox_to_anchor=(-0.08, 1.02), title="label", title_fontsize=8.5)
+  ax.set_title("Inclusion graph: top 30 domains by site-anchored PageRank\n"
+               "node size ∝ PageRank, edge width ∝ number of sites, clockwise by rank",
+               fontsize=11)
+  ax.set_xlim(-1.6, 1.6)
+  ax.set_ylim(-1.45, 1.75)          # marge haute : le titre ne doit pas croiser les étiquettes
+  ax.axis("off")
+  return save(fig, "fig_inclusion_subgraph", ctx["outdir"])
+
+
 FIGURES = {f.__name__: f for f in [fig_crawl_status, fig_depth_hist, fig_label_coverage,
-                                   fig_longtail]}
+                                   fig_longtail, fig_pagerank_vs_prevalence, fig_rq1_spearman,
+                                   fig_hits_hub_authority, fig_inclusion_subgraph]}
 
 
 def load_context(cfg, interim, results, outdir):
@@ -165,8 +315,10 @@ def load_context(cfg, interim, results, outdir):
     "site_domain": pq.read_table(interim / "site_domain.parquet",
                                  columns=["origin", "domain", "min_depth"]).to_pandas(),
     "labels": pq.read_table(interim / "labels.parquet").to_pandas(),
+    "ranks_full": _ranks_with_labels(interim),
     "errors": result("crawl_errors.json"), "controls": result("controls.json"),
-    "ranks": None, "rq1": None, "rq3": None, "rq2": None,
+    "rq1": result("rq1_course.json"), "rq3": result("rq3_final.json"),
+    "rq2": result("rq2_classification.json"),
   }
 
 

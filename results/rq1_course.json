@@ -1,0 +1,430 @@
+{
+  "_meta": {
+    "git_commit": "20fc1e84c101a3de1ae42e9aece1deae9fde61a8-dirty",
+    "config": {
+      "seed": 42,
+      "paths": {
+        "ref": "data/ref",
+        "raw": "data/raw",
+        "interim": "data/interim",
+        "results": "results"
+      },
+      "ref": {
+        "sites_top": "data/ref/sites_top.txt",
+        "sites_pilot": "data/ref/sites_pilot.txt",
+        "tracker_radar_index": "data/ref/tracker_radar_index.json",
+        "easyprivacy": "data/ref/easyprivacy.txt"
+      },
+      "crawl": {
+        "shards": 4,
+        "concurrency": 3,
+        "timeout_s": 30,
+        "wait_after_load_s": 6,
+        "retry": {
+          "concurrency": 10,
+          "timeout_s": 45
+        }
+      },
+      "tables": {
+        "min_requests_usable": 2
+      },
+      "resolve": null,
+      "graph": {
+        "jaccard_min": 0.1,
+        "co_min": 2
+      },
+      "communities": {
+        "resolution": 1.0,
+        "n_random_baseline": 100,
+        "min_owner_domains": 2,
+        "exclude_owners": [
+          "Amazon Technologies, Inc.",
+          "DigitalOcean, LLC",
+          "Akamai Technologies",
+          "Cloudflare, Inc.",
+          "Fastly, Inc.",
+          "BunnyCDN",
+          "StackPath, LLC",
+          "CDNWIDGET.COM",
+          "GoDaddy Inc.",
+          "Namecheap, Inc.",
+          "Automattic, Inc."
+        ]
+      },
+      "controls": {
+        "site_thresholds": [
+          1,
+          2,
+          5
+        ],
+        "n_bootstrap": 2000,
+        "ci_level": 0.95,
+        "focus_domain": "criteo.com",
+        "rank_gap_min_sites": 5
+      },
+      "rank": {
+        "damping": 0.85,
+        "tol": 1e-10,
+        "max_iter": 1000
+      }
+    }
+  },
+  "n_nodes": 3596,
+  "n_nodes_with_tp_edge": 2014,
+  "runtime_s": {
+    "proximity_prestige": 0.2,
+    "betweenness": 5.3
+  },
+  "spearman_vs_prevalence": {
+    "pagerank_uniform": {
+      "rho": 0.4715,
+      "ci_low": 0.4337,
+      "ci_high": 0.5068,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "pagerank_site": {
+      "rho": 0.7747,
+      "ci_low": 0.7521,
+      "ci_high": 0.7975,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "authority": {
+      "rho": 0.4693,
+      "ci_low": 0.4327,
+      "ci_high": 0.506,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "hub": {
+      "rho": 0.2633,
+      "ci_low": 0.2179,
+      "ci_high": 0.3053,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "degree_prestige": {
+      "rho": 0.5637,
+      "ci_low": 0.5302,
+      "ci_high": 0.5976,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "proximity_prestige": {
+      "rho": 0.4652,
+      "ci_low": 0.4281,
+      "ci_high": 0.5026,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    },
+    "betweenness": {
+      "rho": 0.4002,
+      "ci_low": 0.3582,
+      "ci_high": 0.4414,
+      "n": 2014,
+      "n_boot": 2000,
+      "ci_level": 0.95
+    }
+  },
+  "rank_gap_min_sites": 5,
+  "top_rank_gains_pagerank_vs_prevalence": [
+    {
+      "domain": "cdn-fc.com",
+      "rank_pagerank_site": 34.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 495.0,
+      "rank_ratio": 15.56,
+      "n_sites": 5,
+      "pagerank_site": 0.0034598579113992466,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "seedtag.com",
+      "rank_pagerank_site": 23.0,
+      "rank_prevalence": 191.5,
+      "rank_gain": 168.5,
+      "rank_ratio": 8.33,
+      "n_sites": 21,
+      "pagerank_site": 0.005376649684601681,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "recaptcha.net",
+      "rank_pagerank_site": 32.0,
+      "rank_prevalence": 217.5,
+      "rank_gain": 185.5,
+      "rank_ratio": 6.8,
+      "n_sites": 18,
+      "pagerank_site": 0.003690416502616298,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "fh-wgt.com",
+      "rank_pagerank_site": 91.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 438.0,
+      "rank_ratio": 5.81,
+      "n_sites": 5,
+      "pagerank_site": 0.0012253663436285274,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "unisvg.com",
+      "rank_pagerank_site": 113.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 416.0,
+      "rank_ratio": 4.68,
+      "n_sites": 5,
+      "pagerank_site": 0.0008661709482459855,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "sparteo.com",
+      "rank_pagerank_site": 69.0,
+      "rank_prevalence": 269.5,
+      "rank_gain": 200.5,
+      "rank_ratio": 3.91,
+      "n_sites": 13,
+      "pagerank_site": 0.0016571130321552947,
+      "label": "tracking"
+    },
+    {
+      "domain": "adobedc.net",
+      "rank_pagerank_site": 96.0,
+      "rank_prevalence": 374.0,
+      "rank_gain": 278.0,
+      "rank_ratio": 3.9,
+      "n_sites": 8,
+      "pagerank_site": 0.001087783410624894,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "simplesvg.com",
+      "rank_pagerank_site": 126.0,
+      "rank_prevalence": 455.0,
+      "rank_gain": 329.0,
+      "rank_ratio": 3.61,
+      "n_sites": 6,
+      "pagerank_site": 0.0007157208891643258,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "upanh.top",
+      "rank_pagerank_site": 158.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 371.0,
+      "rank_ratio": 3.35,
+      "n_sites": 5,
+      "pagerank_site": 0.0005486250996092131,
+      "label": "unknown"
+    },
+    {
+      "domain": "dicebear.com",
+      "rank_pagerank_site": 138.0,
+      "rank_prevalence": 455.0,
+      "rank_gain": 317.0,
+      "rank_ratio": 3.3,
+      "n_sites": 6,
+      "pagerank_site": 0.0006318506237903077,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "mediatech.vn",
+      "rank_pagerank_site": 124.0,
+      "rank_prevalence": 405.0,
+      "rank_gain": 281.0,
+      "rank_ratio": 3.27,
+      "n_sites": 7,
+      "pagerank_site": 0.0007317250066310268,
+      "label": "unknown"
+    },
+    {
+      "domain": "firestore.googleapis.com",
+      "rank_pagerank_site": 167.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 362.0,
+      "rank_ratio": 3.17,
+      "n_sites": 5,
+      "pagerank_site": 0.0005303712615091197,
+      "label": "non_tracking"
+    },
+    {
+      "domain": "nappyonsetstiffness.com",
+      "rank_pagerank_site": 175.0,
+      "rank_prevalence": 529.0,
+      "rank_gain": 354.0,
+      "rank_ratio": 3.02,
+      "n_sites": 5,
+      "pagerank_site": 0.0005038707595326994,
+      "label": "uncategorized"
+    },
+    {
+      "domain": "gstatic.com",
+      "rank_pagerank_site": 1.0,
+      "rank_prevalence": 3.0,
+      "rank_gain": 2.0,
+      "rank_ratio": 3.0,
+      "n_sites": 1619,
+      "pagerank_site": 0.08449987467902287,
+      "label": "non_tracking"
+    },
+    {
+      "domain": "bricks-co.com",
+      "rank_pagerank_site": 110.0,
+      "rank_prevalence": 324.5,
+      "rank_gain": 214.5,
+      "rank_ratio": 2.95,
+      "n_sites": 10,
+      "pagerank_site": 0.000872724612130294,
+      "label": "uncategorized"
+    }
+  ],
+  "top15_by_pagerank_site": [
+    {
+      "domain": "gstatic.com",
+      "pagerank_site": 0.08449987467902287,
+      "authority": 0.012494028181742532,
+      "hub": 0.01998369724513465,
+      "betweenness": 81431.45403448188,
+      "n_sites": 1619,
+      "label": "non_tracking"
+    },
+    {
+      "domain": "google.com",
+      "pagerank_site": 0.08031983276757745,
+      "authority": 0.18219312803211266,
+      "hub": 0.025981203840922038,
+      "betweenness": 34939.94954642323,
+      "n_sites": 1620,
+      "label": "ambiguous"
+    },
+    {
+      "domain": "googletagmanager.com",
+      "pagerank_site": 0.05302880728309266,
+      "authority": 0.00028639243262733533,
+      "hub": 0.4774490341720537,
+      "betweenness": 344721.85008159926,
+      "n_sites": 2320,
+      "label": "tracking"
+    },
+    {
+      "domain": "doubleclick.net",
+      "pagerank_site": 0.05061789254836188,
+      "authority": 0.16443420377677365,
+      "hub": 0.15089849484299236,
+      "betweenness": 259375.69256347185,
+      "n_sites": 1462,
+      "label": "tracking"
+    },
+    {
+      "domain": "googlesyndication.com",
+      "pagerank_site": 0.046305538474800234,
+      "authority": 0.024054763203259933,
+      "hub": 0.07477576648080554,
+      "betweenness": 41977.6386416841,
+      "n_sites": 540,
+      "label": "tracking"
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "pagerank_site": 0.03350127781724521,
+      "authority": 0.010327791551497875,
+      "hub": 0.010144054785824082,
+      "betweenness": 56219.44250687911,
+      "n_sites": 1498,
+      "label": "non_tracking"
+    },
+    {
+      "domain": "google.com.vn",
+      "pagerank_site": 0.02817122860527732,
+      "authority": 0.15238137016747344,
+      "hub": 1.6127273109418256e-05,
+      "betweenness": 8.9,
+      "n_sites": 1094,
+      "label": "unknown"
+    },
+    {
+      "domain": "cloudflareinsights.com",
+      "pagerank_site": 0.028050046803087113,
+      "authority": 9.167854163779719e-07,
+      "hub": 2.6395412716413536e-07,
+      "betweenness": 51139.10961515978,
+      "n_sites": 1046,
+      "label": "tracking"
+    },
+    {
+      "domain": "facebook.com",
+      "pagerank_site": 0.026608395111971505,
+      "authority": 0.0001546439535813059,
+      "hub": 1.982700954668592e-12,
+      "betweenness": 7153.506287502819,
+      "n_sites": 604,
+      "label": "ambiguous"
+    },
+    {
+      "domain": "criteo.com",
+      "pagerank_site": 0.024328915019012458,
+      "authority": 0.006552271298805603,
+      "hub": 0.0029429571290275555,
+      "betweenness": 28375.5470301625,
+      "n_sites": 249,
+      "label": "tracking"
+    },
+    {
+      "domain": "fbcdn.net",
+      "pagerank_site": 0.02283756835194057,
+      "authority": 3.011816413807902e-11,
+      "hub": 2.5556595705723194e-05,
+      "betweenness": 9625.50628750282,
+      "n_sites": 113,
+      "label": "ambiguous"
+    },
+    {
+      "domain": "google-analytics.com",
+      "pagerank_site": 0.01601352682797362,
+      "authority": 0.18653792278911654,
+      "hub": 0.002684012370132892,
+      "betweenness": 21920.98959316836,
+      "n_sites": 1515,
+      "label": "tracking"
+    },
+    {
+      "domain": "bing.com",
+      "pagerank_site": 0.01601174640962526,
+      "authority": 0.004658275137892417,
+      "hub": 0.002708114966945266,
+      "betweenness": 271.1035975945056,
+      "n_sites": 255,
+      "label": "ambiguous"
+    },
+    {
+      "domain": "clarity.ms",
+      "pagerank_site": 0.01568140728978646,
+      "authority": 0.020448393757120615,
+      "hub": 0.0006223345975727243,
+      "betweenness": 52.34664502164506,
+      "n_sites": 250,
+      "label": "tracking"
+    },
+    {
+      "domain": "facebook.net",
+      "pagerank_site": 0.012115657794935212,
+      "authority": 0.030484873749864177,
+      "hub": 5.6288718413492385e-05,
+      "betweenness": 19147.743317495726,
+      "n_sites": 805,
+      "label": "ambiguous"
+    }
+  ],
+  "tables": [
+    "results/tables/rq1_top15.csv",
+    "results/tables/rq1_top15.tex"
+  ]
+}

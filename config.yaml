@@ -79,6 +79,10 @@ controls:
   n_bootstrap: 2000                # tirages pour l'IC à 95 % du ρ de Spearman
   ci_level: 0.95
   focus_domain: criteo.com         # examiné en détail : 10e du PageRank mais 249 sites seulement
+  # Écarts de rang PageRank / prévalence : sans seuil, le classement est occupé
+  # par des domaines vus sur UN site, dont le rang de prévalence est le dernier
+  # ex aequo (1124e) et qui gagnent donc 900 places sans rien signifier.
+  rank_gap_min_sites: 5
 
 rank:
   damping: 0.85
