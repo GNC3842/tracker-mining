@@ -27,8 +27,12 @@ crawl:
   retry:
     # 2e passe : 2 838 sites en échec, dont beaucoup d'erreurs DNS qui tombent
     # immédiatement. À la concurrence 2 d'origine la passe durait plus de 10 h,
-    # d'où 10 onglets. La concurrence ne change aucun résultat (un contexte
-    # navigateur neuf par site) ; le timeout, lui, en change, et reste à 45 s.
+    # d'où 10 onglets. Le timeout reste à 45 s car il change les résultats.
+    # L'effet de la concurrence, lui, N'A PAS ÉTÉ MESURÉ : chaque site a son
+    # propre contexte navigateur, mais 10 onglets se partagent le CPU et le
+    # réseau, ce qui peut créer des timeouts qu'un seul onglet n'aurait pas eus.
+    # Le vérifier demanderait de recrawler un même échantillon à deux
+    # concurrences et de comparer les domaines tiers vus.
     concurrency: 10
     timeout_s: 45
 
